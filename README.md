@@ -2,7 +2,9 @@
 
 ## ▶ 1-minute demo
 <!-- GitHub video: upload here -->
-[![FinDoc 1-minute demo](docs/media/demo/FinDoc_1min_Demo_poster.jpg)](docs/media/demo/FinDoc_1min_Demo.mp4)
+
+https://github.com/user-attachments/assets/9bb634fb-fe4d-4fb3-9063-29b12bef6a4c
+
 *Live recording of two real questions (cited answer + Investment Board), then a tour of the app. Click to play.*
 
 > One question, a team of AI specialists, every answer with its sources. FinDoc reads your financial reports, checks live Indian market data, runs portfolio and policy checks with tested Python, and hands risky decisions to a human reviewer.
