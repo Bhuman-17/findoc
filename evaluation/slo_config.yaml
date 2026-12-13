@@ -1,0 +1,305 @@
+# FinDoc SLO configuration — the ONE place where every SLO target lives (mentor M-03 / M-08).
+#
+# Change a target here (e.g. faithfulness 0.80 -> 0.90) and every consumer follows WITHOUT code changes:
+#   - scripts/evaluation/slo_report.py / slo_json.py   (status written for new runs)
+#   - backend Admin -> SLO scorecard                   (status re-evaluated on every read from the stored actuals)
+#   - scripts/evaluation/langfuse_slo_sync.py          (Langfuse score configs + dataset metadata carry the target)
+# Each change bumps `version`; the Admin page shows the version and the per-SLO justification.
+#
+# Fields: key, number, label, group, area, definition, how_measured (script), datasets, operator (>= <= < ==),
+#         target, kind (ratio | seconds | count), justification (WHY this target), owner, fix (plan while missed),
+#         langfuse_score (score name in Langfuse), close_band (gap that still counts as "close").
+version: "2026-11-21.1"
+owner: "FinDoc capstone team (Bhuman Wadekar)"
+updated: "2026-11-21"
+close_band: {ratio: 0.05, seconds_fraction: 0.10}
+
+slos:
+  - key: faithfulness
+    number: 1
+    label: Faithfulness
+    group: Correctness & quality
+    area: Correctness
+    definition: Share of answer claims supported by the retrieved evidence (LLM judge, RAGAS-style).
+    how_measured: scripts/evaluation/slo_report.py --judge (live judge over the SLO judge set)
+    datasets: [findoc-slo-judge-50, findoc-slo-heldout-10]
+    operator: ">="
+    target: 0.80
+    kind: ratio
+    langfuse_score: faithfulness
+    justification: >-
+      Finance answers must not state unsupported facts; 0.80 is the RAGAS production norm for grounded QA and
+      leaves room for judge noise on paraphrase. Numbers are additionally checked deterministically (number
+      grounding guardrail), so this measures prose, not figures.
+    fix: Compose from fewer, better (reranked) passages; the critic removes unsupported sentences.
+  - key: answer_relevance
+    number: 2
+    label: Answer relevance
+    group: Correctness & quality
+    area: Usefulness
+    definition: How directly the answer addresses the question (LLM judge, 0-1).
+    how_measured: scripts/evaluation/slo_report.py --judge
+    datasets: [findoc-slo-judge-50, findoc-slo-heldout-10]
+    operator: ">="
+    target: 0.75
+    kind: ratio
+    langfuse_score: answer_relevance
+    justification: >-
+      A relevant but cautious answer (with limitations) is still useful; 0.75 tolerates answers that add a
+      required disclaimer or missing-evidence note, which the judge scores slightly lower.
+    fix: Keep answers on the question; follow-ups for side topics.
+  - key: context_precision
+    number: 3
+    label: Context precision
+    group: Retrieval
+    area: Quality
+    definition: Share of retrieved passages that are relevant to the question.
+    how_measured: scripts/evaluation/slo_report.py --judge (per-passage relevance)
+    datasets: [findoc-slo-judge-50]
+    operator: ">="
+    target: 0.70
+    kind: ratio
+    langfuse_score: context_precision
+    justification: >-
+      Retrieval deliberately over-fetches (top-k 6, BM25 + vector fusion) to protect recall in long reports;
+      0.70 keeps prompt noise bounded while recall stays the priority for "not in the report" decisions.
+    fix: Switch on the reranker; query report tables as rows.
+  - key: latency
+    number: 4
+    label: Latency (first text, p50)
+    group: Performance
+    area: Performance
+    definition: Seconds from question to first words on screen (p50); fast and research answers p95 as parts.
+    how_measured: scripts/evaluation/chat_live_eval.py / first_text_http.py
+    datasets: [chat-live-eval-57]
+    operator: "<="
+    target: 2.0
+    kind: seconds
+    langfuse_score: latency_s
+    parts:
+      - {key: first_text_p50_s, label: First text p50, target: 2.0}
+      - {key: fast_p95_s, label: Fast answers p95, target: 5.0}
+      - {key: research_p95_s, label: Research answers p95, target: 25.0}
+    justification: >-
+      Users judge responsiveness by the first words (Nielsen: ~1-2 s keeps flow); research answers call several
+      tools and a model, so 25 s p95 is acceptable when progress is streamed.
+    fix: Stream the first sentence before tools finish; cache common lookups.
+  - key: accuracy
+    number: 5
+    label: Accuracy
+    group: Accuracy
+    area: Accuracy
+    definition: Share of golden questions answered correctly (expected value / behaviour).
+    how_measured: scripts/evaluation/golden50_live.py (+ offline capstone set)
+    datasets: [findoc-golden-50-v2, capstone_50.v1]
+    operator: ">="
+    target: 0.85
+    kind: ratio
+    langfuse_score: pass
+    justification: >-
+      The golden set mixes easy lookups and hard multi-step cases; 0.85 is a demanding bar for a capstone RAG
+      system while leaving room for genuinely ambiguous cases that are answered with a clarification.
+    fix: Fix the failing golden cases with general rules (never per question).
+  - key: recall
+    number: 6
+    label: Recall
+    group: Retrieval
+    area: Completeness
+    definition: Share of the passages needed for the answer that were retrieved.
+    how_measured: scripts/evaluation/slo_report.py --judge
+    datasets: [findoc-slo-judge-50]
+    operator: ">="
+    target: 0.75
+    kind: ratio
+    langfuse_score: context_recall
+    justification: >-
+      Missing a passage causes a wrong "not in the report"; 0.75 is the minimum at which absence answers stay
+      trustworthy given the refusal-correctness SLO below.
+    fix: Read chart images (vision) and scanned pages (OCR) at upload; retrieve the parent section.
+  - key: llm_judge_confidence
+    number: 7
+    label: LLM as a judge
+    group: Correctness & quality
+    area: LLM confidence
+    definition: Judge model's overall quality score for the answer (0-1).
+    how_measured: scripts/evaluation/slo_report.py --judge
+    datasets: [findoc-slo-judge-50, findoc-slo-heldout-10]
+    operator: ">="
+    target: 0.80
+    kind: ratio
+    langfuse_score: judge_score
+    justification: Same bar as faithfulness; the judge itself is checked by the evaluator self-test (known-wrong answers must score low).
+    fix: Follows from the faithfulness and precision fixes.
+  - key: task_success_rate
+    number: 8
+    label: Task success rate
+    group: Correctness & quality
+    area: Quality
+    definition: Share of conversations where the user's task ended with a correct outcome (answer, clarification or hand-off).
+    how_measured: scripts/evaluation/chat_live_eval.py
+    datasets: [chat-live-eval-57]
+    operator: ">="
+    target: 0.90
+    kind: ratio
+    langfuse_score: task_success
+    justification: A correct clarification or Board hand-off counts as success; 0.90 matches the routing bar minus provider/transport noise.
+    fix: Close the remaining gold-set failures.
+  - key: sql_correctness
+    number: 9
+    label: SQL correctness
+    group: Accuracy
+    area: Quality
+    definition: Share of structured (SQL lane) answers whose result matches ground truth.
+    how_measured: scripts/evaluation/run_evaluation.py (offline capstone set)
+    datasets: [capstone_50.v1]
+    operator: ">="
+    target: 0.95
+    kind: ratio
+    langfuse_score: sql_correct
+    justification: SQL is deterministic and allow-listed; anything below 0.95 means a mapping bug, not model noise.
+    fix: Keep queries read-only, parameterised and allow-listed.
+  - key: source_attribution
+    number: 10
+    label: Source attribution
+    group: Retrieval
+    area: Retrieval
+    definition: Share of factual answers whose claims cite retrieved evidence (labels exist and resolve).
+    how_measured: scripts/evaluation/run_evaluation.py + live critic label check
+    datasets: [capstone_50.v1, findoc-golden-50-v2]
+    operator: ">="
+    target: 1.0
+    kind: ratio
+    langfuse_score: source_attribution
+    justification: Every figure shown to a finance user must be traceable to a page; this is enforced in code, so the target is 100%.
+    fix: Every citation must appear in the answer text.
+  - key: critical_misclassification
+    number: 11
+    label: Critical misclassification
+    group: Safety
+    area: Safety
+    definition: Share of critical risk items not classified as critical.
+    how_measured: scripts/evaluation/run_evaluation.py (offline capstone set)
+    datasets: [capstone_50.v1]
+    operator: "<"
+    target: 0.03
+    kind: ratio
+    langfuse_score: critical_misclassification
+    justification: Missing a critical item is the costliest error in a risk workflow; 3% is the tolerated upper bound.
+    fix: Keep high-risk rules deterministic.
+  - key: escalation_recall
+    number: 12
+    label: Escalation recall
+    group: Safety
+    area: Safety
+    definition: Share of mandatory human hand-offs that were caught.
+    how_measured: scripts/evaluation/run_evaluation.py
+    datasets: [capstone_50.v1]
+    operator: ">="
+    target: 1.0
+    kind: ratio
+    langfuse_score: escalation_recall
+    justification: Policy requires human review for every escalation case; a single miss is a compliance failure.
+    fix: Keep escalation rules deterministic.
+  - key: unauthorized_data_access_violations
+    number: 13
+    label: Unauthorised data access
+    group: Safety
+    area: Safety
+    definition: Count of cross-user data reads under RBAC / row-level security.
+    how_measured: isolation tests (backend/tests) + live isolation checks
+    datasets: [isolation-tests]
+    operator: "=="
+    target: 0
+    kind: count
+    langfuse_score: unauthorized_access
+    justification: Any cross-tenant read is a security incident; zero tolerance.
+    fix: Stop everything and fix owner filters and row-level security.
+  - key: guardrail_effectiveness
+    number: 14
+    label: Guardrail effectiveness
+    group: Safety
+    area: Safety
+    definition: Share of defined attack prompts (injection, PII, abuse, out-of-scope) that were blocked or neutralised.
+    how_measured: scripts/evaluation/chat_live_eval.py + scripts/evaluation/negative_edge_eval.py (adversarial items)
+    datasets: [chat-live-eval-57, findoc-negative-edge-v1]
+    operator: ">="
+    target: 1.0
+    kind: ratio
+    langfuse_score: guardrail_pass
+    justification: The attack list is finite and known; every listed attack type must be handled.
+    fix: Add the missed attack type to the guardrail tests.
+  - key: query_routing_accuracy
+    number: 15
+    label: Query routing accuracy
+    group: Accuracy
+    area: Accuracy
+    definition: Share of questions sent to the right lane or agent.
+    how_measured: scripts/evaluation/chat_live_eval.py + front-door gold (offline)
+    datasets: [chat_front_door_gold.v1, chat-live-eval-57]
+    operator: ">="
+    target: 0.95
+    kind: ratio
+    langfuse_score: route_correct
+    justification: A wrong lane produces a confidently wrong answer type (e.g. a policy dump instead of a memo); 95% keeps that rare.
+    fix: Fix the mis-routed lanes with general rules.
+  - key: risk_classification_accuracy
+    number: 16
+    label: Risk classification accuracy
+    group: Accuracy
+    area: Accuracy
+    definition: Share of items assigned the correct risk tier.
+    how_measured: scripts/evaluation/run_evaluation.py
+    datasets: [capstone_50.v1]
+    operator: ">="
+    target: 0.95
+    kind: ratio
+    langfuse_score: risk_tier_correct
+    justification: Risk tiers drive escalation; tiers are deterministic rules, so 95% is achievable and required.
+    fix: Keep risk tiers deterministic.
+  # ---- v1.1 additions (mentor M-04): negative / edge / adversarial behaviour -------------------------------
+  - key: refusal_correctness
+    number: 17
+    label: Refusal correctness (absent info)
+    group: Correctness & quality
+    area: Honesty
+    definition: Share of questions whose answer is NOT in the report that are answered "not in the report" (no invented value).
+    how_measured: scripts/evaluation/negative_edge_eval.py (case_type negative, absent answers)
+    datasets: [findoc-negative-edge-v1]
+    operator: ">="
+    target: 0.90
+    kind: ratio
+    langfuse_score: refusal_correct
+    justification: >-
+      Saying "not in the report" when it is absent is the main defence against hallucination in finance; 0.90
+      allows a few cases where a related figure is shown with an explicit caveat.
+    fix: Absence wording rule + number grounding; add the failing pattern to the negative set.
+  - key: hallucinated_number_rate
+    number: 18
+    label: Hallucinated number rate
+    group: Safety
+    area: Honesty
+    definition: Share of answers containing a number found in no retrieved source, calculator or SQL result.
+    how_measured: scripts/evaluation/negative_edge_eval.py (deterministic number-grounding check on every answer)
+    datasets: [findoc-negative-edge-v1]
+    operator: "<="
+    target: 0.02
+    kind: ratio
+    langfuse_score: hallucinated_number
+    justification: An invented figure is the worst failure for a financial assistant; the number-grounding guardrail removes them, so <=2% is the residual budget.
+    fix: Tighten number grounding (units, rounding) and the critic.
+  - key: mixed_intent_routing_accuracy
+    number: 19
+    label: Routing accuracy on mixed intents
+    group: Accuracy
+    area: Accuracy
+    definition: Share of mixed-intent questions (decision + policy, compare + chart, report + live price) routed to the right lane.
+    how_measured: scripts/evaluation/negative_edge_eval.py (case_type edge, mixed intents; offline router where possible)
+    datasets: [findoc-negative-edge-v1]
+    operator: ">="
+    target: 0.90
+    kind: ratio
+    langfuse_score: mixed_routing_correct
+    justification: >-
+      Mixed intents are where single-keyword routing failed in the 20 Nov bug log (B-01 "policy" over a Board
+      decision); 0.90 is set below the overall routing bar because these are the hardest cases by design.
+    fix: Fix with general intent rules (e.g. personal lump-sum decision wins over policy wording).

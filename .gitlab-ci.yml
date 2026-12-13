@@ -1,0 +1,50 @@
+# FinDoc CI: free checks only. No secrets, no paid model or provider calls.
+# The same backend commands run in stages 8-9 of the local QA gate (scripts/oneclick_qa.py);
+# the frontend job is its stage 10 (React production build).
+#
+# Excluded here (and only here): 9 unit tests that need a configured .env (model provider, Auth0 sign-in mode,
+# LlamaParse key) and fail without one, even with placeholder values. They are not changed or skipped in the
+# code: they run in the full local QA gate (findoc.ps1 -Action QA), which uses the real .env.
+
+stages: [test]
+
+variables:
+  NEEDS_ENV: >-
+    --deselect tests/unit/test_inplace_integration.py::test_setup_requires_active_guardrails_but_not_unused_optional_provider_sdks
+    --deselect tests/unit/test_pages_master_run2.py::test_page_routes_need_sign_in
+    --deselect tests/unit/test_rerank_v4.py::test_rerank_lifts_the_relevant_table_and_caches_per_session
+    --deselect tests/unit/test_rerank_v4.py::test_cache_is_per_user
+    --deselect tests/unit/test_rerank_v4.py::test_pool_20_sends_shorter_excerpts
+    --deselect tests/unit/test_workspace_isolation.py::test_warm_vector_transport_does_not_cache_document_authorization
+    --deselect tests/unit/test_cloud_storage_cache.py::test_vectors_are_embedded_and_inserted_in_batches
+    --deselect tests/unit/test_indian_market.py::test_provider_history_retains_observed_identity_and_dates
+    --deselect tests/unit/test_liveness_under_blocking_work.py::test_live_under_blocking_ingestion_and_saturated_request_pool
+
+backend-tests:
+  stage: test
+  image: python:3.12
+  variables:
+    UV_LINK_MODE: copy
+    UV_CACHE_DIR: "$CI_PROJECT_DIR/.uv-cache"
+    PYTHONUTF8: "1"
+    PYTHONIOENCODING: utf-8
+    PYTHONPATH: "$CI_PROJECT_DIR/backend"
+  cache:
+    key: { files: [backend/uv.lock] }
+    paths: [.uv-cache]
+  script:
+    - pip install --quiet uv
+    - uv sync --project backend --extra dev --extra simfin --locked --python python3.12
+    - backend/.venv/bin/python -m pytest backend/tests/unit -q $NEEDS_ENV
+    - backend/.venv/bin/python -m pytest backend/tests/integration -q
+
+frontend-build:
+  stage: test
+  image: node:20
+  cache:
+    key: { files: [frontend/package-lock.json] }
+    paths: [frontend/.npm]
+  script:
+    - cd frontend
+    - npm ci --cache .npm --prefer-offline
+    - npm run build

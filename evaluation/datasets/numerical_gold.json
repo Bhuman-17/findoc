@@ -1,0 +1,6 @@
+[
+  {"question":"What was total revenue in 2024?","metric":"Total Revenue","period":"FY2024","expected":1831500000.0},
+  {"question":"What was net income in 2024?","metric":"Net Income","period":"FY2024","expected":328700000.0},
+  {"question":"What was total revenue in 2023?","metric":"Total Revenue","period":"FY2023","expected":1489300000.0},
+  {"question":"What was gross margin in 2024?","metric":"Gross Margin","period":"FY2024","expected":68.4}
+]

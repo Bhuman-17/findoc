@@ -1,0 +1,12 @@
+.public-skill-panel{margin:18px 0;padding:20px;border:1px solid var(--border,#263b50);border-radius:14px;background:var(--panel,#102032);color:var(--text,#eaf2fb);min-width:0}
+.public-skill-panel[hidden]{display:none}
+.public-skill-panel>details>summary{cursor:pointer;font-weight:700;font-size:15px;line-height:1.6}
+.public-skill-panel>details>p{color:var(--muted,#9eafc3);line-height:1.7;max-width:85ch}
+.public-skill-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.public-skill-actions label{display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-weight:600}
+.public-skill-actions select,.public-skill-actions button{padding:10px 14px;border:1px solid var(--border2,#36506b);border-radius:8px;background:var(--panel2,#16283b);color:var(--text,#eaf2fb);font:inherit}
+.public-skill-actions button{cursor:pointer}.public-skill-actions button:hover:enabled{border-color:var(--cyan,#48c8dc)}
+.public-skill-actions button:disabled{cursor:default;opacity:.55}
+.public-skill-panel .financial-research-report{margin-top:22px}.public-skill-panel small{overflow-wrap:anywhere;line-height:1.7}
+.public-skill-panel details{margin:12px 0}.public-skill-panel a{color:var(--cyan,#48c8dc)}
+.public-skill-panel :focus-visible{outline:2px solid var(--cyan,#48c8dc);outline-offset:3px}

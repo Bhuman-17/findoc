@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { webSourceUrl } from './webSource.mjs';
+assert.equal(webSourceUrl('https://www.reuters.com/markets/asia/story#x'), 'https://www.reuters.com/markets/asia/story');
+assert.equal(webSourceUrl('http://www.reuters.com/a'), null);
+assert.equal(webSourceUrl('javascript:alert(1)'), null);
+assert.equal(webSourceUrl('https://user:pw@example.com/'), null);
+assert.equal(webSourceUrl('https://example.com:8443/'), null);
+assert.equal(webSourceUrl('https://example.com/?api_key=abc'), null);
+assert.equal(webSourceUrl('https://127.0.0.1/'), null);
+assert.equal(webSourceUrl('https://localhost/'), null);
+assert.equal(webSourceUrl('not a url'), null);
+console.log('Web source links: 9 assertions passed');

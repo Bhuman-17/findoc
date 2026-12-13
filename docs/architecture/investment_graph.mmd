@@ -1,0 +1,44 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	intake(intake)
+	manager_plan(manager_plan)
+	dispatch(dispatch)
+	fundamental(fundamental)
+	market(market)
+	risk(risk)
+	portfolio(portfolio)
+	verify(verify)
+	manager_synthesis(manager_synthesis)
+	critic(critic)
+	finalize(finalize)
+	human_review(human_review)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> intake;
+	critic -.-> dispatch;
+	critic -.-> finalize;
+	critic -.-> human_review;
+	dispatch -.-> fundamental;
+	dispatch -.-> human_review;
+	dispatch -.-> manager_synthesis;
+	dispatch -.-> market;
+	dispatch -.-> portfolio;
+	dispatch -.-> risk;
+	fundamental --> verify;
+	intake --> manager_plan;
+	manager_plan --> dispatch;
+	manager_synthesis --> critic;
+	market --> verify;
+	portfolio --> verify;
+	risk --> verify;
+	verify -.-> dispatch;
+	verify -.-> human_review;
+	finalize --> __end__;
+	human_review --> __end__;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

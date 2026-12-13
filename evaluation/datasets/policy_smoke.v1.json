@@ -1,0 +1,21 @@
+{
+  "name": "findoc-policy-smoke-v1",
+  "description": "P01-P15: governance questions over the seven FRIIS educational policy PDFs. Each answer must cite the named policy and page and contain the expected figure. Expected values were read from the indexed policy text (2026-11-13).",
+  "items": [
+    {"id": "P01", "question": "What single-issuer exposure limits apply to ordinary and High Risk portfolios?", "must_include_all": ["10%", "5%"], "document": "capstone-policy-01", "page": 1},
+    {"id": "P02", "question": "What is the maximum allocation to any single asset class?", "must_include_all": ["40%"], "document": "capstone-policy-01", "page": 1},
+    {"id": "P03", "question": "What is the sector concentration limit for medium and high-risk portfolios?", "must_include_all": ["25%"], "document": "capstone-policy-01", "page": 1},
+    {"id": "P04", "question": "How much of the portfolio can go into alternatives like real estate, commodities and hedge funds combined?", "must_include_all": ["15%"], "document": "capstone-policy-01", "page": 1},
+    {"id": "P05", "question": "When must a portfolio be rebalanced according to the allocation guide?", "must_include_all": ["5%"], "document": "capstone-policy-01", "page": 1},
+    {"id": "P06", "question": "What is the non-base currency exposure limit without an FX hedging policy?", "must_include_all": ["30%"], "document": "capstone-policy-01", "page": 1},
+    {"id": "P07", "question": "What minimum liquid buffer does the risk policy require?", "must_include_all": ["20%"], "document": "capstone-policy-02", "page": 2},
+    {"id": "P08", "question": "What is the cap on illiquid assets and how are they defined?", "must_include_all": ["10%"], "document": "capstone-policy-02", "page": 2},
+    {"id": "P09", "question": "What liquidity coverage ratio must be maintained?", "must_include_all": ["100%"], "document": "capstone-policy-02", "page": 2},
+    {"id": "P10", "question": "Within how many hours must material portfolio changes be disclosed to the regulator, and what counts as material?", "must_include_all": ["24 hours", "5%"], "document": "capstone-policy-03", "page": 2},
+    {"id": "P11", "question": "At what shareholding level does a listed equity holding trigger public disclosure?", "must_include_all": ["5%"], "document": "capstone-policy-03", "page": 2},
+    {"id": "P12", "question": "What risk score triggers immediate escalation and how fast must the risk manager be notified?", "must_include_all": ["70", "2 hours"], "document": "capstone-policy-07", "page": 3},
+    {"id": "P13", "question": "What concentration level of NAV triggers escalation regardless of an asset's risk score?", "must_include_all": ["12%"], "document": "capstone-policy-07", "page": 3},
+    {"id": "P14", "question": "How is the composite risk score weighted across its five dimensions?", "must_include_all": ["0.30", "0.25", "0.20", "0.15", "0.10"], "document": "capstone-policy-07", "page": 1},
+    {"id": "P15", "question": "What is the minimum total capital ratio under the Basel III summary (CET1 + AT1 + Tier 2)?", "must_include_all": ["8"], "document": "capstone-policy-06", "page": 1}
+  ]
+}

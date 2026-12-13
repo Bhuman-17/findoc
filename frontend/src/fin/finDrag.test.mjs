@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { snapOffset, readOffset, saveOffset } from './finDrag.mjs';
+const vp = { width: 1440, height: 900 };
+assert.deepEqual(snapOffset({ x: -500, y: 0 }, { left: 300, right: 500, top: 200, bottom: 400, width: 200 }, vp), { x: -784, y: 0 });
+assert.deepEqual(snapOffset({ x: 0, y: 0 }, { left: 1100, right: 1300, top: 820, bottom: 1020, width: 200 }, vp), { x: 124, y: -136 });
+assert.deepEqual(snapOffset({ x: 0, y: 0 }, { left: 1200, right: 1400, top: -40, bottom: 160, width: 200 }, vp), { x: 24, y: 56 });
+const mem = new Map(); const storage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+assert.deepEqual(readOffset(storage, 'k'), { x: 0, y: 0 });
+saveOffset(storage, 'k', { x: 5, y: -7 }); assert.deepEqual(readOffset(storage, 'k'), { x: 5, y: -7 });
+assert.deepEqual(readOffset({ getItem: () => { throw new Error('blocked'); } }, 'k'), { x: 0, y: 0 });
+console.log('Fin drag: 6 assertions passed');

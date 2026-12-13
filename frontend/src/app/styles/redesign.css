@@ -1,0 +1,127 @@
+/* FinDoc release 10: the calm, chat-first shell from the approved mockups
+   (https://claude.ai/artifact/TZpkdq6XV5njVgM6WJvYus). Loaded last; everything is scoped to
+   .app-shell.fd-r10. Colours apply to the dark theme only; layout applies to both themes.
+   Desktop layout rules sit in min-width:1101px so the existing tablet/phone layouts stay as they were. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+.app-shell.fd-r10{--r-bg:#0A1120;--r-side:#0C1424;--r-panel:#0F192B;--r-panel-2:#121D31;--r-line:#1F2C42;--r-line-2:#2A3A55;
+  --r-text:#E6ECF4;--r-soft:#C4CEDC;--r-muted:#9AA8BC;--r-faint:#7D8BA1;--r-accent:#4C7DFF;--r-accent-ink:#0A1120;--r-warm:#F2A65A;--r-green:#7FD1B9;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-feature-settings:"cv11","ss01"}
+.app-shell.fd-r10 h1,.app-shell.fd-r10 h2,.app-shell.fd-r10 h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.015em}
+
+/* ---- dark theme colours --------------------------------------------------------------- */
+:root:not([data-theme="light"]) .app-shell.fd-r10{background:var(--r-bg)!important;color:var(--r-text)!important}
+:root:not([data-theme="light"]) .fd-r10 .sidebar{background:var(--r-side)!important;border:0!important;border-right:1px solid #1B2638!important;box-shadow:none!important}
+:root:not([data-theme="light"]) .fd-r10 .topbar,
+:root:not([data-theme="light"]) .fd-r10 .chat-card,
+:root:not([data-theme="light"]) .fd-r10 .scope-card{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+:root:not([data-theme="light"]) .fd-r10 .inspector{background:var(--r-side)!important;border:0!important;border-left:1px solid #1B2638!important;box-shadow:none!important}
+:root:not([data-theme="light"]) .fd-r10 .message-row.user .message-bubble{background:#1A2842!important;border-color:transparent!important;color:var(--r-text)!important}
+:root:not([data-theme="light"]) .fd-r10 .message-row.assistant .message-bubble{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+:root:not([data-theme="light"]) .fd-r10 .composer{background:var(--r-panel)!important;border:1px solid var(--r-line-2)!important}
+:root:not([data-theme="light"]) .fd-r10 .composer textarea{color:var(--r-text)!important;background:transparent!important}
+
+/* ---- sidebar: brand, new chat, navigation, recent, documents, tools, profile at the bottom --- */
+.fd-r10 .sidebar{gap:14px;overflow-y:auto!important}
+.fd-r10 .sidebar .brand-row p{display:none}
+.fd-r10 .sidebar .brand-row h1{font-size:19px;margin:0}
+.fd-r10 .sidebar .user-card{order:90;margin-top:auto;border-radius:12px;border:1px solid var(--r-line);background:var(--r-panel);padding:10px 12px}
+.fd-r10 .sidebar .sidebar-foot{order:95}
+.fd-r10 .new-analysis{height:42px;border-radius:10px!important;background:var(--r-panel-2)!important;border:1px solid var(--r-line-2)!important;color:var(--r-text)!important;font-weight:600!important;justify-content:flex-start!important;padding:0 14px!important;box-shadow:none!important}
+.fd-r10 .new-analysis:hover{border-color:var(--r-accent)!important}
+.fd-r10 .side-nav{display:flex;flex-direction:column;gap:2px}
+.fd-r10 .side-nav button{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:#A7B4C7;font:500 14px Inter,sans-serif;cursor:pointer;text-align:left}
+.fd-r10 .side-nav button:hover{background:#121F35;color:var(--r-text)}
+.fd-r10 .side-nav button.active{background:#16233A;color:var(--r-text);font-weight:600}
+.fd-r10 .side-nav button:focus-visible,.fd-r10 .starter:focus-visible{outline:2px solid var(--r-accent);outline-offset:2px}
+.fd-r10 .nav-heading{font-size:11px!important;font-weight:600!important;letter-spacing:.06em!important;text-transform:uppercase;color:var(--r-faint)!important;padding:4px 12px 0!important}
+.fd-r10 .quality-btn,.fd-r10 .upload-btn{border-radius:9px!important;font-size:13px!important}
+
+/* ---- main column ---------------------------------------------------------------------- */
+.fd-r10 .view-assistant .company-title,.fd-r10.view-assistant .company-title{display:none!important}
+.fd-r10.view-assistant .chat-head,.fd-r10.view-assistant .scope-note{display:none!important}
+.fd-r10 .chat-body{padding:28px max(24px,calc((100% - 820px)/2)) 24px!important}
+.fd-r10 .message-row{max-width:100%!important;margin-bottom:26px!important}
+.fd-r10 .message-row.assistant .avatar{display:none!important}
+.fd-r10 .message-row.user .avatar{display:none!important}
+.fd-r10 .message-row.user .message-bubble{border-radius:16px 16px 4px 16px!important;padding:12px 16px!important;font-size:15px!important;max-width:560px}
+.fd-r10 .message-row.assistant .message-bubble{padding:0!important;font-size:15px!important;line-height:1.6!important}
+.fd-r10 .assistant-answer > p:first-child{font-family:"Space Grotesk",Inter,sans-serif;font-size:19px!important;line-height:1.45!important;font-weight:500!important;letter-spacing:-.01em}
+.fd-r10 .message-meta{margin-bottom:8px!important}
+.fd-r10 .composer{margin:0 max(24px,calc((100% - 820px)/2)) 6px!important;border-radius:18px!important;padding:8px 10px!important;min-height:58px}
+.fd-r10 .composer .send{background:var(--r-accent)!important;color:var(--r-accent-ink)!important;border-radius:10px!important}
+.fd-r10 .composer-disclaimer{margin:2px 0 12px!important;color:var(--r-faint)!important}
+
+/* ---- home / empty chat ------------------------------------------------------------------ */
+.fd-r10 .welcome-r10{max-width:760px;margin:9vh auto 0;text-align:left;display:grid;gap:12px;background:none!important;border:0!important;box-shadow:none!important}
+.fd-r10 .welcome-r10 h2{margin:0;font-size:38px;line-height:1.12;font-weight:600}
+.fd-r10 .welcome-r10 p{margin:0 0 14px;color:var(--r-muted);font-size:16px;line-height:1.5}
+.fd-r10 .starter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fd-r10 .starter{display:grid;gap:6px;text-align:left;padding:16px;border-radius:14px;border:1px solid var(--r-line);background:var(--r-panel);color:var(--r-text);font:500 15px/1.4 Inter,sans-serif;cursor:pointer;transition:border-color .15s,transform .15s}
+.fd-r10 .starter:hover{border-color:var(--r-line-2);transform:translateY(-1px)}
+.fd-r10 .starter span{font-size:12px;font-weight:600}
+.fd-r10 .starter.tone-blue span{color:#8DB0FF}.fd-r10 .starter.tone-orange span{color:var(--r-warm)}.fd-r10 .starter.tone-green span{color:var(--r-green)}
+@media (max-width:640px){.fd-r10 .starter-grid{grid-template-columns:1fr}.fd-r10 .welcome-r10 h2{font-size:28px}}
+
+/* ---- evidence panel on demand ------------------------------------------------------------- */
+.fd-r10 .inspector{position:relative}
+.fd-r10 .inspector-close{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:8px;border:1px solid var(--r-line-2);background:transparent;color:var(--r-soft);display:grid;place-items:center;cursor:pointer;z-index:2}
+
+/* ---- desktop grid ----------------------------------------------------------------------- */
+@media (min-width:1101px){
+  .app-shell.fd-r10{padding:0!important;gap:0!important;grid-template-columns:264px minmax(0,1fr)!important}
+  .app-shell.fd-r10.view-assistant.inspector-open{grid-template-columns:264px minmax(0,1fr) 380px!important}
+  .fd-r10 .sidebar{border-radius:0!important;height:100vh!important;min-height:100vh!important;padding:18px 14px!important}
+  .fd-r10 .workspace{padding:10px 18px 0!important}
+  .fd-r10 .topbar{border-radius:0!important;min-height:52px!important;padding:6px 4px!important}
+  .fd-r10 .topbar .view-switch{display:none!important}
+  .fd-r10 .inspector{border-radius:0!important;height:100vh!important}
+}
+
+/* Scope picker: one quiet control above the chat instead of a full panel */
+.fd-r10 .assistant-scope-bar{max-width:820px;width:100%;margin:0 auto!important;padding:0 24px!important;background:none!important;border:0!important;box-shadow:none!important;display:flex!important;justify-content:flex-end}
+.fd-r10 .assistant-scope-bar .scope-intro,.fd-r10 .assistant-scope-bar .scope-badge{display:none!important}
+.fd-r10 .assistant-scope-bar select{height:34px;border-radius:9px;border:1px solid var(--r-line-2);background:var(--r-panel);color:var(--r-soft);font-size:12.5px;padding:0 10px}
+
+/* Fin sits clear of the composer; it moves aside when the evidence panel is open */
+@media (min-width:1101px){
+  .fd-r10 .fin-sidecar.assistant-mode{right:24px!important;bottom:118px!important}
+  .fd-r10.inspector-open .fin-sidecar.assistant-mode{right:404px!important}
+}
+
+/* ---- visual QA fixes (Release 9/10 screenshot pass) ---------------------------------------- */
+/* Sidebar fits the screen: only the Recent list scrolls, so the profile card and role badge stay visible. */
+@media (min-width:1101px){
+  .fd-r10 .sidebar > *{flex:none}
+  .fd-r10 .sidebar .conversation-history{max-height:236px;overflow-y:auto}
+  .fd-r10 .sidebar .document-list{max-height:132px;overflow-y:auto}
+  .fd-r10 .sidebar .user-card{position:sticky;bottom:-18px;z-index:3;box-shadow:0 -14px 22px rgba(10,17,32,.92)}
+  .fd-r10 .user-card .role-line{text-transform:none!important;letter-spacing:0!important;font-size:11.5px!important;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* Each tab's own content comes first; the shared collapsed panels follow it, compact. */
+  .fd-r10 .workspace > .financial-analytics,
+  .fd-r10 .workspace > .public-skill-panel{order:20;margin:0!important;padding:12px 18px!important;min-height:0!important;flex:none}
+  .fd-r10 .workspace{overflow-y:auto!important;padding-bottom:18px!important}
+}
+/* Tablets and phones: the minimized Fin sits above the composer, never on its send button. */
+@media (max-width:1100px){.fd-r10 .fin-sidecar.minimized{bottom:168px!important;right:12px!important}}
+/* Policy result pills stay on one line. */
+.fd-r10 .pr-pill{white-space:nowrap}
+/* Answer tools are readable and sit on one line. */
+.fd-r10 .message-actions{display:inline-flex;gap:6px;margin:6px 8px 0 0}
+.fd-r10 .message-actions button{font-size:12.5px!important;padding:6px 10px!important;border-radius:8px!important;min-height:32px}
+/* Card source label matches the inline source chips. */
+.fd-r10 .answer-card-ref{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:5px;background:#17284A;color:#9DBBFF;font-size:11px;font-weight:600}
+
+/* ---- light theme: text that was unreadable on the light surfaces --------------------------- */
+:root[data-theme="light"] .fd-r10 .side-nav button:not(.active){color:#334155!important}
+:root[data-theme="light"] .fd-r10 .conversation-history-row .conversation > span{color:#1F2937!important}
+:root[data-theme="light"] .fd-r10 .conversation-history-row small{color:#4B5563!important}
+:root[data-theme="light"] .fd-r10 .upload-btn{color:#1D4ED8!important;background:#EEF4FF!important;border-color:#93B4F5!important;opacity:1!important}
+:root[data-theme="light"] .fd-r10 .research-toolbar strong{color:#0F172A!important}
+:root[data-theme="light"] .fd-r10 .research-empty span{color:#334155!important}
+:root[data-theme="light"] .fd-r10 .fx-card,
+:root[data-theme="light"] .fd-r10 .fx-card *{color:#E6ECF4!important}
+:root[data-theme="light"] .fd-r10 .pr-header h2{color:#0F172A!important}
+:root[data-theme="light"] .fd-r10 .pr-header p{color:#334155!important}
+/* Tablets and phones too: the tab content first, the shared collapsed panels after it, compact (visual QA 2026-11-12). */
+@media (max-width:1100px){.fd-r10 .workspace > .financial-analytics,.fd-r10 .workspace > .public-skill-panel{order:20;margin:0 0 8px!important;padding:10px 14px!important;min-height:0!important;flex:none}}

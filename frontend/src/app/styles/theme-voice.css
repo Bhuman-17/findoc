@@ -1,0 +1,71 @@
+/* FinDoc v6.3 — voice controls, animated Fin affordances, and true light/dark themes. */
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f7fb;--panel:#ffffff;--panel2:#f8fafc;--panel3:#eef4fb;--border:#dce5ef;--border2:#c9d7e7;--text:#162333;--muted:#64768b;--green:#147d66;--green2:#0e6c58;--cyan:#176baf;--amber:#a66d00;--red:#b83b45;--shadow:0 18px 50px rgba(35,55,80,.10);--v62-bg:#f4f7fb;--v62-panel:#fff;--v62-panel2:#f7f9fc;--v62-border:#d9e3ef;--v62-text:#162333;--v62-muted:#65778d}
+
+/* Theme control */
+.theme-toggle{position:relative}.theme-toggle::after{content:attr(title);position:absolute;display:none}
+
+/* Voice controls */
+.composer{grid-template-columns:34px 38px minmax(160px,1fr) auto auto 38px!important;align-items:center!important}
+.voice-icon,.talk-fin,.fin-talk-shortcut{border:1px solid #31506f;background:#0c2139;color:#9dc9f4;cursor:pointer;transition:.18s ease}
+.voice-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}
+.voice-icon:hover,.talk-fin:hover,.fin-talk-shortcut:hover{border-color:#5b8cff;color:#d9ebff;transform:translateY(-1px)}
+.voice-icon.active,.talk-fin.active,.fin-talk-shortcut.active{background:linear-gradient(135deg,#315fd4,#4a8df8);border-color:#75a6ff;color:#fff;box-shadow:0 0 0 3px rgba(91,140,255,.13)}
+.voice-icon:disabled,.talk-fin:disabled,.fin-talk-shortcut:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.talk-fin{height:38px;border-radius:11px;padding:0 12px;display:flex;align-items:center;gap:7px;font-weight:800;white-space:nowrap}
+.voice-error{padding:7px 12px;border-top:1px solid rgba(255,111,122,.18);background:rgba(160,38,51,.12);color:#ffadb5;font-size:11px}
+.fin-sidecar-actions{display:grid;grid-template-columns:1fr;gap:7px;width:100%}.fin-talk-shortcut{width:100%;min-height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:750}
+.quick-ask-compose .voice-icon{flex:0 0 44px;width:44px;height:44px}.quick-ask-compose textarea{min-width:0}
+.fin-speaking .fin-3d-stage,.fin-listening .fin-3d-stage{filter:drop-shadow(0 0 18px rgba(73,229,181,.12))}
+
+/* Keep the character visibly full-body on desktop. */
+.fin-sidecar{width:228px!important;padding:14px!important}.fin-sidecar .fin-3d-stage{width:210px!important;height:250px!important}.view-dashboard .workspace,.view-research .workspace,.view-compare .workspace,.view-portfolio .workspace{padding-right:250px!important}
+
+/* Light theme is designed, not inverted. Keep contrast and hierarchy for research work. */
+:root[data-theme="light"] body{background:radial-gradient(circle at 18% -10%,rgba(47,112,214,.08),transparent 32%),linear-gradient(#f7f9fc,#eef3f9);color:var(--text)}
+:root[data-theme="light"] .sidebar,
+:root[data-theme="light"] .inspector,
+:root[data-theme="light"] .topbar,
+:root[data-theme="light"] .kpi-card,
+:root[data-theme="light"] .chart-card,
+:root[data-theme="light"] .chat-card,
+:root[data-theme="light"] .comparison-table-card,
+:root[data-theme="light"] .compare-side-card,
+:root[data-theme="light"] .research-card,
+:root[data-theme="light"] .research-metric,
+:root[data-theme="light"] .watchlist-card,
+:root[data-theme="light"] .peer-card,
+:root[data-theme="light"] .version-card{background:#fff!important;border-color:#dce5ef!important;box-shadow:var(--shadow)!important;color:#162333!important}
+:root[data-theme="light"] .topbar,:root[data-theme="light"] .sidebar,:root[data-theme="light"] .inspector{background:linear-gradient(180deg,#fff,#f9fbfd)!important}
+:root[data-theme="light"] .user-card,:root[data-theme="light"] .document-row,:root[data-theme="light"] .conversation:hover,:root[data-theme="light"] .conversation.active,:root[data-theme="light"] .quick-grid button,:root[data-theme="light"] .message-bubble,:root[data-theme="light"] .analysis-status,:root[data-theme="light"] .scope-intro,:root[data-theme="light"] .assistant-scope-bar,:root[data-theme="light"] .mini-badge,:root[data-theme="light"] .trust-strip span{background:#f6f9fc!important;border-color:#dce5ef!important;color:#23364b!important}
+:root[data-theme="light"] .message-row.user .message-bubble{background:#eaf2ff!important;border-color:#c8dbf5!important;color:#17314e!important}
+:root[data-theme="light"] .composer,:root[data-theme="light"] .quick-ask-compose{background:#f7f9fc!important;border-color:#dce5ef!important}
+:root[data-theme="light"] .composer textarea,:root[data-theme="light"] .quick-ask-compose textarea,:root[data-theme="light"] select,:root[data-theme="light"] input,:root[data-theme="light"] textarea{background:#fff!important;color:#172638!important;border-color:#cdd9e6!important}
+:root[data-theme="light"] .composer textarea::placeholder,:root[data-theme="light"] textarea::placeholder{color:#8494a7!important}
+:root[data-theme="light"] .fin-sidecar{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(242,247,253,.98))!important;border-color:#d2dfed!important;box-shadow:0 18px 55px rgba(35,55,80,.13)!important}
+:root[data-theme="light"] .quick-ask-drawer{background:#fff!important;border-color:#d9e3ef!important;color:#172638!important}
+:root[data-theme="light"] .quick-ask-head,:root[data-theme="light"] .open-full-assistant{background:#f3f7fc!important;border-color:#dce5ef!important;color:#27415e!important}
+:root[data-theme="light"] .sidebar-foot,:root[data-theme="light"] .chat-head,:root[data-theme="light"] .composer,:root[data-theme="light"] .inspector-head,:root[data-theme="light"] .tabs,:root[data-theme="light"] .inspector-footer{border-color:#dce5ef!important}
+:root[data-theme="light"] .company-title span,:root[data-theme="light"] .card-head span,:root[data-theme="light"] .message-meta>span,:root[data-theme="light"] .user-card span,:root[data-theme="light"] .document-row span,:root[data-theme="light"] .fin-3d-copy span{color:#65778d!important}
+:root[data-theme="light"] .icon-button,:root[data-theme="light"] .voice-icon,:root[data-theme="light"] .talk-fin,:root[data-theme="light"] .fin-talk-shortcut{background:#f4f7fb;color:#315d8c;border-color:#ccd9e7}
+:root[data-theme="light"] .document-scope-card{background:linear-gradient(135deg,#f3fbf8,#eef6fb)!important;border-color:#c8ddd7!important}.document-scope-card>button{background:transparent}
+:root[data-theme="light"] .sql-block{background:#f6f8fb!important;color:#25384d!important;border-color:#dce5ef!important}
+:root[data-theme="light"] .modal-backdrop{background:rgba(34,48,68,.26)!important}
+:root[data-theme="light"] .quality-modal,:root[data-theme="light"] .upload-modal,:root[data-theme="light"] .delete-kb-modal{background:#fff!important;color:#162333!important;border-color:#d8e3ef!important}
+
+@media(max-width:1350px){.fin-sidecar{width:174px!important}.fin-sidecar .fin-3d-stage{width:164px!important;height:205px!important}.view-dashboard .workspace,.view-research .workspace,.view-compare .workspace,.view-portfolio .workspace{padding-right:196px!important}.talk-fin span{display:none}.talk-fin{width:40px;padding:0;justify-content:center}}
+@media(max-width:1050px){.composer{grid-template-columns:34px 38px 1fr 40px!important}.talk-fin{display:none}.fin-sidecar{display:none!important}.view-dashboard .workspace,.view-research .workspace,.view-compare .workspace,.view-portfolio .workspace{padding-right:0!important}}
+/* Auth0 entry screen: readable in both themes, including short viewports. */
+.login-shell{height:100svh;overflow-x:hidden;overflow-y:auto;padding:24px 0;display:flex;flex-direction:column;justify-content:flex-start;align-items:center}
+.login-card{margin-block:auto;flex-shrink:0}
+.primary-login{min-height:44px;background:linear-gradient(135deg,#285cba,#1846a0);color:#fff}
+.login-card>p{font-size:13px}
+.login-features span{font-size:12px}
+.login-card .eyebrow{font-size:11px}
+html[data-theme="light"] .login-shell{background:#edf3fb}
+html[data-theme="light"] .login-card{background:#fff;border-color:#b8cade;box-shadow:0 20px 65px rgba(31,57,89,.12)}
+html[data-theme="light"] .login-card h1{color:#172c43}
+html[data-theme="light"] .login-card>p{color:#43566c}
+html[data-theme="light"] .login-card .eyebrow{color:#2457a6}
+html[data-theme="light"] .login-features span{background:#f1f6fb;border-color:#c8d7e5;color:#334b68}
+html[data-theme="light"] .login-features svg{color:#2457a6}

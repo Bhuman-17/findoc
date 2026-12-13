@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FinDoc mobile – Chat history</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0F1A2B}a:hover{color:#0B7A67}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#5B6B7F;font-family:Inter,Arial,sans-serif;color:#0F1A2B;display:flex">
+<aside aria-label="Chat history" style="width:320px;height:844px;box-sizing:border-box;background:#FFFFFF;display:flex;flex-direction:column">
+<div style="height:60px;flex:none;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid #EEF1F5">
+<svg width="28" height="28" viewBox="0 0 200 200" role="img" aria-label="FinDoc logo"><rect x="8" y="8" width="184" height="184" rx="46" fill="#0B1428" stroke="#2F6FE8" stroke-width="10"/><path d="M80 168 V72 Q80 40 112 40 H132" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/><path d="M36 130 L82 112 L108 122 L156 84" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 76 H164 V112" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:700">Fin<span style="color:#0D9488">Doc</span></span>
+</div>
+<div style="padding:14px 14px 8px;display:flex;flex-direction:column;gap:10px">
+<a href="Main.dc.html" style="height:46px;border-radius:14px;background:#0F1A2B;color:#FFFFFF;text-decoration:none;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:15px;font-weight:600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New chat</a>
+<div style="display:flex;align-items:center;gap:8px;height:42px;border-radius:12px;background:#F1F4F8;padding:0 12px">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B6B7F" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+<label for="hs" style="position:absolute;left:-9999px">Search chats</label>
+<input id="hs" placeholder="Search chats" style="flex:1;min-width:0;border:none;outline:none;background:transparent;font-size:14px;color:#0F1A2B">
+</div>
+</div>
+<nav aria-label="Previous chats" style="flex:1;min-height:0;overflow:hidden;padding:0 8px;display:flex;flex-direction:column">
+<span style="font-size:12px;font-weight:600;color:#4A5568;padding:10px 8px 4px">Today</span>
+<a href="Main.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;background:#E8F6F2;text-decoration:none;font-size:14px;font-weight:600;color:#0B4F44">Meridian net margin FY2025</a>
+<a href="AnswerChart.dc.html" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px">Meridian vs Kaveri margins</a>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px">Nilgiri quarterly chart</a>
+<span style="font-size:12px;font-weight:600;color:#4A5568;padding:10px 8px 4px">Yesterday</span>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px">Proceed despite escalation flag</a>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px">Sarovar occupancy and room rate</a>
+<span style="font-size:12px;font-weight:600;color:#4A5568;padding:10px 8px 4px">Previous 7 days</span>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px">Shall I invest in gold?</a>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px">RIL consolidated net margin</a>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px">What is a SIP?</a>
+<a href="#" style="min-height:44px;display:flex;align-items:center;padding:0 10px;border-radius:10px;text-decoration:none;font-size:14px">Portfolio A risks</a>
+<button style="margin:6px 10px 0;height:40px;border-radius:10px;border:1px dashed #C9D3E0;background:#FFFFFF;font-size:13px;color:#4A5568">Load older chats</button>
+</nav>
+<div style="flex:none;height:68px;border-top:1px solid #EEF1F5;display:flex;align-items:center;gap:10px;padding:0 14px">
+<div style="width:36px;height:36px;border-radius:18px;background:#2DD4BF;color:#0B1428;font-weight:700;display:flex;align-items:center;justify-content:center" aria-hidden="true">T</div>
+<div style="flex:1;min-width:0"><div style="font-size:14px;font-weight:600">test.a@findoc.test</div><div style="font-size:12px;color:#4A5568">Analyst</div></div>
+</div>
+</aside>
+<a href="Main.dc.html" aria-label="Close history" style="flex:1;display:flex;align-items:flex-start;justify-content:center;padding-top:16px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

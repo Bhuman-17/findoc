@@ -1,0 +1,35 @@
+import {useEffect,useState} from 'react';
+import {getIndianUniverse,getPublicBoardReports,discoverIndianStocks} from '../../services/api';
+import {companyReports,docName} from '../pages/pageData.mjs';
+
+/** Optional choices after a prompt. Catalog tags are research filters, not a stock ranking. */
+export default function MarketPreferences({value,onChange,documents=[]}) {
+  const [reports,setReports]=useState([]),[search,setSearch]=useState(''),[searching,setSearching]=useState(false);
+  const [catalog,setCatalog]=useState({companies:[],sectors:[]}),[error,setError]=useState('');
+  useEffect(()=>{let live=true;Promise.all([getIndianUniverse(),getPublicBoardReports()]).then(([data,sources])=>{if(live){setCatalog(data);setReports(sources.reports||[])}}).catch(e=>{if(live)setError(e.message)});return()=>{live=false}},[]);
+  const symbols=value.symbols||[],sectors=value.sectors||[];
+  const set=(patch)=>onChange({...value,...patch});
+  const changeSector=(sector,checked)=>{
+    const next=checked?[...sectors,sector]:sectors.filter(s=>s!==sector);
+    const matches=catalog.companies.filter(c=>!next.length||next.includes(c.sector));
+    set({weights:{},report_documents:{},sectors:next,symbols:(next.length?matches.slice(0,3).map(c=>c.symbol):symbols)});
+  };
+  const visible=catalog.companies.filter(c=>!sectors.length||sectors.includes(c.sector)||symbols.includes(c.symbol));
+  return <section className="market-preferences" aria-label="Indian market preferences">
+    <p>Review these optional choices, then start. No uploaded PDF is required.</p>
+    {error&&<p role="alert">{error}</p>}
+    <p><strong>Selected:</strong> {symbols.map(s=>catalog.companies.find(c=>c.symbol===s)?.name||s).join(', ')}</p>
+    <details><summary>Change companies or sector (optional)</summary><label>Company name or listed symbol<input aria-label="Find Indian company" value={search} onChange={e=>setSearch(e.target.value)} placeholder="e.g. Asian Paints or ASIANPAINT"/></label><button type="button" disabled={searching||!search.trim()} onClick={async()=>{setSearching(true);setError('');try{const result=await discoverIndianStocks({query:search});if(result.selection_reason!=='Named companies')throw new Error('No exact company identity found. Use its listed symbol.');setCatalog(old=>({...old,companies:[...old.companies,...result.candidates.filter(c=>!old.companies.some(o=>o.symbol===c.symbol))]}));set({symbols:result.symbols,weights:{},report_documents:{},sectors:[]})}catch(e){setError(e.message)}finally{setSearching(false)}}}>{searching?'Finding...':'Use company'}</button>
+    <fieldset><legend>Sector or domain</legend><div className="market-chips">{catalog.sectors.map(sector=><label key={sector}><input type="checkbox" checked={sectors.includes(sector)} onChange={e=>changeSector(sector,e.target.checked)}/>{sector}</label>)}</div></fieldset>
+    <fieldset><legend>Indian companies (up to five)</legend><div className="market-companies">{visible.map(c=><label key={c.symbol}><input type="checkbox" checked={symbols.includes(c.symbol)} disabled={!symbols.includes(c.symbol)&&symbols.length>=5} onChange={e=>set({weights:{},report_documents:{},symbols:e.target.checked?[...symbols,c.symbol]:symbols.filter(s=>s!==c.symbol)})}/>{c.name}<small>{c.symbol} / {c.exchange} / INR</small></label>)}</div></fieldset>
+    </details><label>Investment period (months)<input aria-label="Investment period in months" type="number" min="1" max="120" required value={value.horizon_months??36} onChange={e=>set({horizon_months:Number(e.target.value)})}/></label>
+    <details><summary>Evidence sources (automatic by default)</summary><label>Stock history<select aria-label="Stock history source" value={value.history_source||'auto'} onChange={e=>set({history_source:e.target.value})}><option value="auto">Public history, then configured provider</option><option value="public">Public history only (no API key)</option><option value="provider">Configured provider only</option></select></label>
+    <small>Only validated adjusted listing prices are used. Public coverage varies; the selected source and any fallback are recorded with the results.</small>
+    <label>Fundamental evidence<select aria-label="Fundamental evidence source" value={value.fundamentals_source||'public_reports'} onChange={e=>set({fundamentals_source:e.target.value})}><option value="public_reports">Public issuer documents</option><option value="provider">Configured data provider</option></select></label>
+    {(value.fundamentals_source||'public_reports')==='public_reports'&&<small>Automatic NSE filing discovery for supported readable statements, plus reviewed reports: {reports.map(r=>r.symbol).join(', ')||'loading'}. Missing sources remain explicit. Dated report facts support the assessment; return estimates still use historical prices.</small>}
+    </details><details><summary>Optional uploaded annual reports</summary><p>Bind only the matching company report. Source ownership, company identity and pages are checked. Changing companies clears these bindings.</p>{symbols.map(symbol=><label key={symbol}>{symbol}<select aria-label={`Annual report for ${symbol}`} value={value.report_documents?.[symbol]||''} onChange={e=>{const map={...(value.report_documents||{})};if(e.target.value)map[symbol]=e.target.value;else delete map[symbol];set({report_documents:map})}}><option value="">Use automatic source</option>{companyReports(documents).map(doc=><option key={doc.document_id} value={doc.document_id}>{docName(doc)}</option>)}</select></label>)}</details>
+    <details><summary>Optional amount and history settings</summary><label>Hypothetical investment (INR)<input aria-label="Investment amount INR" type="number" min="1" max="1000000000000" value={value.investment_amount??''} onChange={e=>set({investment_amount:e.target.value===''?null:Number(e.target.value)})}/></label><label>Historical lookback (years)<input aria-label="Historical lookback years" type="number" min="2" max="10" value={value.lookback_years??5} onChange={e=>set({lookback_years:Number(e.target.value)})}/></label><label>Annual effective risk-free rate (%) - optional<input aria-label="Board risk-free rate" type="number" step="any" min="-20" max="100" value={value.annual_risk_free_rate_pct??''} onChange={e=>set({annual_risk_free_rate_pct:e.target.value===''?null:Number(e.target.value)})}/></label></details>
+    {Object.keys(value.weights||{}).length>0&&<div className="board-note"><p>Hypothetical starting weights from your prompt: {Object.entries(value.weights).map(([symbol,weight])=>`${symbol}: ${weight}%`).join(', ')}. Changing companies clears these weights.</p><button type="button" onClick={()=>set({weights:{}})}>Use illustrative equal-weight benchmark</button></div>}
+    <small>Company identities use a dated official NSE catalog plus curated BSE listings. This is not a complete live stock screener. Adjusted weekly history is used when available; missing fundamentals/history stay explicit. Returns are historical-model estimates.</small>
+  </section>;
+}

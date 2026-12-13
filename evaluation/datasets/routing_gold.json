@@ -1,0 +1,74 @@
+[
+  {
+    "question": "Hi",
+    "route": "CHAT"
+  },
+  {
+    "question": "What was total revenue in 2024?",
+    "route": "SQL"
+  },
+  {
+    "question": "How much net income did TechVision report in 2023?",
+    "route": "SQL"
+  },
+  {
+    "question": "Calculate revenue growth from 2023 to 2024.",
+    "route": "SQL"
+  },
+  {
+    "question": "Compare the current ratio with its industry benchmark.",
+    "route": "SQL"
+  },
+  {
+    "question": "Show quarterly Cloud Services revenue for 2024.",
+    "route": "SQL"
+  },
+  {
+    "question": "Explain the key cybersecurity risks in the annual report.",
+    "route": "RAG"
+  },
+  {
+    "question": "Summarize management's outlook for FY2025.",
+    "route": "RAG"
+  },
+  {
+    "question": "What regulatory risks are disclosed?",
+    "route": "RAG"
+  },
+  {
+    "question": "Explain the market competition disclosure.",
+    "route": "RAG"
+  },
+  {
+    "question": "What forward-looking statements does management make?",
+    "route": "RAG"
+  },
+  {
+    "question": "Why did profitability improve in 2024?",
+    "route": "HYBRID"
+  },
+  {
+    "question": "Compare 2024 revenue growth with management's explanation of business drivers.",
+    "route": "HYBRID"
+  },
+  {
+    "question": "Explain how the 2024 operating margin relates to management's efficiency discussion.",
+    "route": "HYBRID"
+  },
+  {
+    "question": "What is the latest USD/INR exchange rate?",
+    "route": "MCP"
+  },
+  {
+    "question": "Get the current USD EUR exchange rate.",
+    "route": "MCP"
+  },
+  {
+    "question": "I want a human expert to review this analysis.",
+    "route": "HANDOFF"
+  },
+  {
+    "question": "Please escalate this to a financial analyst.",
+    "route": "HANDOFF"
+  }
+]

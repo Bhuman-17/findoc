@@ -1,0 +1,7 @@
+# Reviewed false positives (29 Nov 2026): neither value is a credential; both were checked against the real .env and do not match.
+# Fake LlamaCloud key ("llx-...") inside a simulated provider error message in a unit test.
+backend/tests/unit/test_document_reading.py:generic-api-key:104
+backend\tests\unit\test_document_reading.py:generic-api-key:104
+# Test idempotency key passed to the SQLite smoke test; not a secret.
+scripts/tests/v65_sqlite_smoke.py:generic-api-key:45
+scripts\tests\v65_sqlite_smoke.py:generic-api-key:45

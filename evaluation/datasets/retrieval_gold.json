@@ -1,0 +1,7 @@
+[
+  {"question":"What cybersecurity risks are described?","expected_terms":["cybersecurity","data breach"]},
+  {"question":"What does management say about FY2025 revenue growth?","expected_terms":["18-22%","revenue growth"]},
+  {"question":"What are the foreign exchange risks?","expected_terms":["foreign exchange","currencies"]},
+  {"question":"Summarize competitive market risk.","expected_terms":["competition","competitive"]},
+  {"question":"What capital expenditure does management project?","expected_terms":["180","200","capital"]}
+]

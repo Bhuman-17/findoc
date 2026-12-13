@@ -1,0 +1,43 @@
+// Browser-level control/isolation checks with synthetic data; no auth or provider calls.
+import { createRequire } from 'node:module';
+import { resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..');
+const require=createRequire(resolve(root,'frontend/package.json'));
+const { build }=require('esbuild');
+const component=resolve(root,'frontend/src/features/chat/UserMemoryPanel.jsx');
+const result=await build({stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';import Panel from ${JSON.stringify(component)};const root=createRoot(document.getElementById('root'));window.showOwner=owner=>{window.fixtureOwner=owner;root.render(React.createElement(Panel,{key:owner}));};showOwner('fixture-a');`,resolveDir:resolve(root,'frontend'),loader:'jsx'},jsx:'automatic',bundle:true,write:false,format:'iife',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'fixture-memory-api',setup(builder){builder.onResolve({filter:/services\/api$/},()=>({path:'fixture',namespace:'fixture'}));builder.onLoad({filter:/.*/,namespace:'fixture'},()=>({contents:`const rows={'fixture-a':[{id:1,key:'risk_profile',value:'moderate'},{id:2,key:'goal',value:'education'}],'fixture-b':[]};export const getUserMemory=async()=>({available:!window.fixtureUnavailable,items:[...rows[window.fixtureOwner]]});export const deleteUserMemory=async id=>{rows[window.fixtureOwner]=rows[window.fixtureOwner].filter(r=>r.id!==id);};export const clearUserMemory=async()=>{rows[window.fixtureOwner]=[];};`}));}}]});
+const browser=await chromium.launch({channel:'chrome'});
+const page=await browser.newPage({viewport:{width:390,height:844}});
+await page.route('**/*',route=>route.abort());
+page.on('dialog',dialog=>dialog.accept());
+try {
+  await page.setContent('<div id="root"></div>');await page.addScriptTag({content:result.outputFiles[0].text});
+  await page.getByText('What FinDoc remembers',{exact:true}).click();
+  await page.getByText('moderate',{exact:false}).waitFor();
+  assert.equal(await page.getByRole('button',{name:'Delete',exact:true}).count(),2);
+  await page.evaluate(()=>window.showOwner('fixture-b'));
+  await page.waitForFunction(()=>document.querySelector('details')&&!document.querySelector('details').open);
+  await page.getByText('What FinDoc remembers',{exact:true}).click();
+  await page.getByText('No saved preferences.',{exact:true}).waitFor();
+  assert(!await page.locator('body').innerText().then(t=>t.includes('education')||t.includes('moderate')));
+  await page.evaluate(()=>window.showOwner('fixture-a'));
+  await page.waitForFunction(()=>document.querySelector('details')&&!document.querySelector('details').open);
+  await page.getByText('What FinDoc remembers',{exact:true}).click();
+  await page.getByText('moderate',{exact:false}).waitFor();
+  await page.getByRole('button',{name:'Delete',exact:true}).first().click();
+  await page.waitForFunction(()=>!document.body.textContent.includes('moderate'));
+  assert.equal(await page.getByRole('button',{name:'Delete',exact:true}).count(),1);
+  await page.getByRole('button',{name:'Clear all saved preferences'}).click();
+  await page.getByText('No saved preferences.',{exact:true}).waitFor();
+  await page.evaluate(()=>{window.fixtureUnavailable=true;});
+  await page.getByText('What FinDoc remembers',{exact:true}).click();
+  await page.getByText('What FinDoc remembers',{exact:true}).click();
+  await page.getByText('Memory is unavailable.',{exact:false}).waitFor();
+  const out=resolve(root,'../FinDoc-eval-runs/release-resume-20261115/final-instruction-20261116');mkdirSync(out,{recursive:true});
+  writeFileSync(resolve(out,'memory-panel-browser.json'),JSON.stringify({passed:5,failed:0,checks:['owned preferences render','delete one','clear all','switch owner clears cached panel','missing-table state'],mode:'offline synthetic API; no provider/auth requests'},null,2));
+  console.log('PASS: five offline memory-panel browser checks');
+} finally {await browser.close();}

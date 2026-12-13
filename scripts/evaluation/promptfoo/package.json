@@ -1,0 +1,7 @@
+{
+  "name": "findoc-local-security-evaluation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Optional offline FinDoc boundary evaluation; no model or cloud credentials required",
+  "devDependencies": {"promptfoo": "0.125.1"}
+}

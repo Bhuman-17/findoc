@@ -1,0 +1,36 @@
+%% FinDoc as deployed (20 Nov 2026 implementation snapshot). Agents and skills: docs/05_Agents_and_Skills.md.
+flowchart TB
+    U["Signed-in user (Auth0)<br/>Ask FinDoc · Markets today · Compare · Portfolio · Investment Board · My reports"]
+    FE["Frontend: React + Vite on Vercel<br/>findoc-sooty.vercel.app"]
+
+    subgraph API["API: FastAPI on Render, Docker, 1 CPU / 2 GB, one worker"]
+        direction TB
+        CHAT["Ask FinDoc front door<br/>fast lanes (quotes, FX, gold, calculators, portfolio review, fundamentals compare)<br/>then supervisor → chat specialists → composer → verifier"]
+        MKT["Markets today<br/>cached snapshot: prices, movers, sectors, dated news"]
+        PAGES["Page jobs: Compare companies · Portfolio check-up<br/>agents report each step; results saved to history"]
+        BOARD["Investment Board v2<br/>plan → wave 1 gather → wave 2 analyse → wave 3 check → memo + Critic"]
+        INGEST["Report reading<br/>parse → metrics, risks → vectors"]
+        Q[["Heavy-job queue<br/>one at a time (MAX_HEAVY_JOBS=1), first come, cancel while waiting"]]
+        SK["Governed skills and calculators<br/>all arithmetic, no model maths"]
+        PAGES --> Q
+        BOARD --> Q
+        INGEST --> Q
+        CHAT --> SK
+        BOARD --> SK
+        PAGES --> SK
+    end
+
+    DB[("Neon PostgreSQL + pgvector<br/>runtime role findoc_app, forced row-level security per user")]
+    LLM["OpenAI direct: gpt-5.4-mini<br/>embedding-3-small /1536<br/>paid judging off by default"]
+    DATA["Market and public data<br/>Yahoo chart data, AMFI NAV, filings, trusted news search"]
+    OBJ["Cloudflare R2 (original files) · Redis (cache)"]
+    OBS["Langfuse traces · cost ledger · admin totals (aggregates only)"]
+
+    U --> FE --> API
+    API --> DB
+    API --> LLM
+    API --> DATA
+    API --> OBJ
+    API --> OBS
+
+%% Whole-message greeting route is deterministic. Owner memory is safely off until owner SQL. ANN index deferred.

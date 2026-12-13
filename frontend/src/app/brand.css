@@ -1,0 +1,5 @@
+.brand-lockup{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.brand-mark-svg{flex:none;display:block}
+.brand-wordmark{font-family:'Space Grotesk',Inter,sans-serif;font-weight:700;letter-spacing:-.01em;color:var(--brand-fin,#E6EDF7);white-space:nowrap}
+.brand-doc{color:var(--brand-doc,#5EEAD4)}
+:root[data-theme="light"],.login-d.light{--brand-doc:#0F766E;--brand-fin:#0F1B2D;--brand-tile:#0F1B2D}

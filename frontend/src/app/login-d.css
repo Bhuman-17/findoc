@@ -1,0 +1,91 @@
+/* Sign-in page, design "D · Combined" (dark default, light variant). Colours from the design canvas. */
+.login-d {
+  --ld-bg: #070F1E; --ld-side: #0A1426; --ld-edge: #1A2A46; --ld-card: #0C172A; --ld-line: #1F2E4A;
+  --ld-text: #E6EDF7; --ld-muted: #A9B8CF; --ld-sub: #B4C2D8; --ld-faint: #8C9BB3; --ld-acc: #8DB8FF;
+  --ld-btn: #2F6FEB; --ld-hi-bg: #0F1F3D; --ld-hi-line: #2F6FEB; --ld-ico: #13254A; --ld-hi-ico: #1A3363;
+  --ld-chip: #0E1A2F; --ld-chip-line: #24395C; --ld-chip-text: #D3DDEC; --ld-arrow: #3E5478;
+  --ld-pill-bg: transparent; --ld-pill-line: #2A3E63; --ld-pill-text: #A9B8CF;
+  --ld-shell: #F2F6FC; --ld-shell-line: transparent; --ld-face: #0B1424; --ld-ant: #C9D6EA; --ld-bot-acc: #4C8DFF;
+  min-height: 100vh; box-sizing: border-box; display: flex; flex-wrap: wrap;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--ld-text);
+  background: radial-gradient(1000px 700px at 75% 10%, #0F2147 0%, var(--ld-bg) 60%);
+}
+.login-d.light {
+  --ld-bg: #F4F7FB; --ld-side: #FFFFFF; --ld-edge: #DCE4EF; --ld-card: #FFFFFF; --ld-line: #DCE4EF;
+  --ld-text: #0F1B2D; --ld-muted: #4A5A72; --ld-sub: #4A5A72; --ld-faint: #5B6B82; --ld-acc: #1D4ED8;
+  --ld-btn: #1D4ED8; --ld-hi-bg: #EEF3FD; --ld-hi-line: #9DB7EE; --ld-ico: #E8EFFC; --ld-hi-ico: #FFFFFF;
+  --ld-chip: #FFFFFF; --ld-chip-line: #DCE4EF; --ld-chip-text: #1F2D44; --ld-arrow: #94A8C6;
+  --ld-pill-bg: #EEF3FD; --ld-pill-line: transparent; --ld-pill-text: #1E3A8A;
+  --ld-shell: #FFFFFF; --ld-shell-line: #C9D6EA; --ld-face: #0F1B2D; --ld-ant: #94A8C6; --ld-bot-acc: #1D4ED8;
+  background: var(--ld-bg);
+}
+.login-d h1, .login-d h2, .login-d p, .login-d ul, .login-d ol { margin: 0; }
+.ld-side { flex: 1 1 400px; box-sizing: border-box; padding: 56px; background: var(--ld-side); border-right: 1px solid var(--ld-edge);
+  display: flex; flex-direction: column; justify-content: space-between; gap: 40px; }
+.ld-brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.ld-logo { width: 40px; height: 40px; border-radius: 12px; background: var(--ld-btn); display: flex; align-items: center; justify-content: center;
+  font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 20px; color: #FFFFFF; }
+.ld-name { font-family: 'Space Grotesk', Inter, sans-serif; font-weight: 700; font-size: 22px; }
+.ld-pill { margin-left: 6px; font-size: 12px; padding: 4px 10px; border-radius: 999px; background: var(--ld-pill-bg);
+  border: 1px solid var(--ld-pill-line); color: var(--ld-pill-text); }
+.ld-hero { display: flex; flex-direction: column; gap: 20px; max-width: 380px; }
+.ld-bot .b-shell { fill: var(--ld-shell); stroke: var(--ld-shell-line); stroke-width: 2; }
+.ld-bot .b-face { fill: var(--ld-face); }
+.ld-bot .b-ant { stroke: var(--ld-ant); }
+.ld-bot .b-acc { fill: var(--ld-bot-acc); }
+.ld-bot .b-ring { stroke: var(--ld-bot-acc); }
+.ld-hero h1 { font-family: 'Space Grotesk', Inter, sans-serif; font-size: 42px; line-height: 1.08; letter-spacing: -0.02em; }
+.ld-sub { font-size: 17px; line-height: 1.55; color: var(--ld-sub); }
+.ld-signin { height: 54px; border: 0; border-radius: 12px; background: var(--ld-btn); color: #FFFFFF; font: 600 16px Inter, sans-serif;
+  display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; }
+.ld-signin:hover { filter: brightness(1.08); }
+/* B-47: icon and label on one line, centred (the laptop-height rule for the robot no longer reaches this icon). */
+.ld-signin svg { flex: none; align-self: center; }
+.ld-signin:focus-visible { outline: 3px solid var(--ld-acc); outline-offset: 3px; }
+.ld-secure { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ld-muted); }
+.ld-disclaimer { font-size: 12px; line-height: 1.5; color: var(--ld-faint); }
+.ld-main { flex: 999 1 600px; min-width: 0; box-sizing: border-box; padding: 56px 64px; display: flex; flex-direction: column; justify-content: center; gap: 40px; }
+.ld-main section { display: flex; flex-direction: column; gap: 14px; }
+.ld-lbl { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: var(--ld-muted); }
+.ld-steps { list-style: none; padding: 0; display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px 26px; }
+.ld-step { position: relative; flex: 1 1 140px; min-width: 0; box-sizing: border-box; padding: 14px; border-radius: 14px; border: 1px solid var(--ld-line);
+  background: var(--ld-card); display: flex; flex-direction: column; gap: 5px; }
+.ld-step.hi { border-color: var(--ld-hi-line); background: var(--ld-hi-bg); }
+.ld-step .sn { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--ld-acc); }
+.ld-step .st { font-size: 15px; font-weight: 600; }
+.ld-step .sd { font-size: 13px; line-height: 1.45; color: var(--ld-muted); }
+.ld-arrow { position: absolute; right: -24px; top: 50%; transform: translateY(-50%); width: 20px; display: flex; justify-content: center; color: var(--ld-arrow); }
+.ld-caps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ld-cap { box-sizing: border-box; padding: 16px; border-radius: 16px; background: var(--ld-card); border: 1px solid var(--ld-line); display: flex; gap: 12px; align-items: flex-start; }
+.ld-cap.hi { border-color: var(--ld-hi-line); background: var(--ld-hi-bg); }
+.ld-cap .ico { flex: 0 0 34px; height: 34px; border-radius: 10px; background: var(--ld-ico); color: var(--ld-acc); display: flex; align-items: center; justify-content: center; }
+.ld-cap.hi .ico { background: var(--ld-hi-ico); }
+.ld-cap .ct { display: block; font-size: 15px; font-weight: 600; }
+.ld-cap .cd { display: block; margin-top: 3px; font-size: 13px; line-height: 1.45; color: var(--ld-muted); }
+.ld-ask { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ld-ask li { font-size: 14px; padding: 10px 14px; border-radius: 12px; background: var(--ld-chip); border: 1px solid var(--ld-chip-line); color: var(--ld-chip-text); }
+@media (max-width: 1100px) { .ld-arrow { display: none; } .ld-steps { gap: 8px; } }
+/* Phone: the sign-in column comes first (it is first in the page), full width. */
+@media (max-width: 760px) {
+  .ld-side { flex-basis: 100%; padding: 28px 16px; border-right: 0; border-bottom: 1px solid var(--ld-edge); gap: 28px; }
+  .ld-hero { max-width: none; }
+  .ld-hero h1 { font-size: 32px; }
+  .ld-main { padding: 28px 16px 40px; gap: 32px; }
+  .ld-caps { grid-template-columns: 1fr; }
+  .ld-step { flex-basis: 100%; }
+}
+/* Laptop screens (P2, 1366x768): everything fits one screen with nothing clipped; the disclaimer stays
+   pinned to the bottom of the left column. Phones keep their own stacked, scrolling layout above. */
+@media (min-width: 761px) and (max-height: 900px) {
+  .ld-side { padding: 32px 48px; gap: 20px; }
+  .ld-hero { gap: 14px; }
+  .ld-hero h1 { font-size: 36px; }
+  .ld-hero > .ld-bot { max-height: 88px; width: auto; align-self: flex-start; }
+  .ld-sub { font-size: 15.5px; }
+  .ld-signin { height: 48px; }
+  .ld-main { padding: 28px 56px; gap: 22px; }
+  .ld-main section { gap: 10px; }
+  .ld-step { padding: 10px 12px; }
+  .ld-cap { padding: 11px 14px; }
+}
+@media (min-width: 761px) { .ld-side { min-height: 100vh; } }

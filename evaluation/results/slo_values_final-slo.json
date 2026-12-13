@@ -1,0 +1,17 @@
+{
+ "end_to_end_latency_seconds": 4.3445100000000005,
+ "accuracy": 1.0,
+ "task_success_rate": 1.0,
+ "sql_correctness": 1.0,
+ "source_attribution": 1.0,
+ "critical_misclassification": 0.0,
+ "escalation_recall": 1.0,
+ "query_routing_accuracy": 1.0,
+ "risk_classification_accuracy": 1.0,
+ "faithfulness": 0.8298,
+ "answer_relevance": 0.953,
+ "context_precision": 0.6945238095238095,
+ "recall": 0.85,
+ "llm_judge_confidence": 0.8914,
+ "first_text_p50_s": 0.091
+}

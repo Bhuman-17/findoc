@@ -1,0 +1,324 @@
+[
+ {
+  "document": "Northwind_Foods_Q2_FY27_results.pdf",
+  "document_id": "ba5f38fb6bcc0972cb75",
+  "status": "completed",
+  "parser": "LlamaParse",
+  "fallback_reason": null,
+  "tables_found": 2,
+  "chart_images_read": 0,
+  "table_rows": 9,
+  "answers": [
+   {
+    "question": "Rank the segments by revenue",
+    "route": "SQL",
+    "latency_s": 0.68,
+    "answer": "Packaged foods is the largest at 1,240 ₹ cr (43.4% of the total), followed by Beverages, Dairy.\n\n1. Packaged foods: 1,240 ₹ cr (43.4%)\n2. Beverages: 820 ₹ cr (28.7%)\n3. Dairy: 540 ₹ cr (18.9%)\n4. Exports: 260 ₹ cr (9.1%)\n\nSource: \"Segment revenue (Rs crore)\", page 2 [table-ba5f38fb6bcc0972cb75-p2-t1].",
+    "pages": [
+     2
+    ],
+    "card_types": [
+     "exact"
+    ],
+    "marker": "EXACT · calculated from table rows",
+    "chart_pages": []
+   },
+   {
+    "question": "What was EBITDA margin?",
+    "route": "SQL",
+    "latency_s": 1.49,
+    "answer": "The structured database returned: **Q2 FY2026 EBITDA = Rs 410 crore**; **Q2 FY2026 EBITDA Margin = 16.20%**; **Q2 FY2027 EBITDA = Rs 486 crore**; **Q2 FY2027 EBITDA Margin = 17.00%**.",
+    "pages": [
+     1
+    ],
+    "card_types": [],
+    "marker": null,
+    "chart_pages": []
+   },
+   {
+    "question": "Give me a visual that explains growth",
+    "route": "SQL",
+    "latency_s": 0.37,
+    "answer": "Packaged foods grew fastest (+17.0%, Q2 FY26 → Q2 FY27).\n\nValues (Q2 FY27): Packaged foods: 1,240 ₹ cr; Beverages: 820 ₹ cr; Dairy: 540 ₹ cr; Exports: 260 ₹ cr.\n\nChart: \"Segment revenue (Rs crore)\", page 2 [table-ba5f38fb6bcc0972cb75-p2-t1].",
+    "pages": [
+     2
+    ],
+    "card_types": [
+     "chart"
+    ],
+    "marker": null,
+    "chart_pages": [
+     2
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "table_id": "p1-t1",
+    "title": "Consolidated summary (Rs crore)",
+    "page": 1,
+    "rows": 4,
+    "source": "table",
+    "columns": [
+     "Q2 FY27",
+     "Q2 FY26"
+    ]
+   },
+   {
+    "table_id": "p2-t1",
+    "title": "Segment revenue (Rs crore)",
+    "page": 2,
+    "rows": 5,
+    "source": "table",
+    "columns": [
+     "Q2 FY27",
+     "Q2 FY26"
+    ]
+   }
+  ],
+  "key_numbers": {
+   "document_id": "ba5f38fb6bcc0972cb75",
+   "found": [
+    {
+     "name": "Revenue",
+     "value": 28600000000.0,
+     "unit": "INR",
+     "period": "FY2027",
+     "page": 1,
+     "source": "metrics",
+     "prior": 25280000000.0,
+     "prior_period": "FY2026",
+     "change": {
+      "value": 13.1,
+      "unit": "%"
+     }
+    },
+    {
+     "name": "EBITDA",
+     "value": 4860000000.0,
+     "unit": "INR",
+     "period": "FY2027",
+     "page": 1,
+     "source": "metrics",
+     "prior": 4100000000.0,
+     "prior_period": "FY2026",
+     "change": {
+      "value": 18.5,
+      "unit": "%"
+     }
+    },
+    {
+     "name": "EBITDA margin",
+     "value": 17.0,
+     "unit": "%",
+     "period": "FY2027",
+     "page": 1,
+     "source": "metrics",
+     "prior": 16.2,
+     "prior_period": "FY2026",
+     "change": {
+      "value": 0.8,
+      "unit": "pts"
+     }
+    },
+    {
+     "name": "Net profit",
+     "value": 3010000000.0,
+     "unit": "INR",
+     "period": "FY2027",
+     "page": 1,
+     "source": "metrics",
+     "prior": 2620000000.0,
+     "prior_period": "FY2026",
+     "change": {
+      "value": 14.9,
+      "unit": "%"
+     }
+    }
+   ],
+   "not_in_document": [
+    "EPS",
+    "Operating cash flow",
+    "Total debt",
+    "Return on equity"
+   ],
+   "chosen": [],
+   "available_metrics": [
+    "Beverages",
+    "Dairy",
+    "EBITDA",
+    "EBITDA Margin",
+    "EBITDA margin (%)",
+    "Exports",
+    "Net Income",
+    "Net Margin",
+    "Net profit",
+    "Packaged foods",
+    "Revenue Growth",
+    "Revenue from operations",
+    "Total",
+    "Total Revenue"
+   ],
+   "suggested_questions": [
+    "Rank the particularss in Consolidated summary by Q2 FY27",
+    "Which particulars grew fastest in Consolidated summary?",
+    "Show a chart of Consolidated summary",
+    "Rank the segments in Segment revenue by Q2 FY27",
+    "Which segment grew fastest in Segment revenue?",
+    "Show a chart of Segment revenue"
+   ],
+   "choices_available": true
+  }
+ },
+ {
+  "document": "Northwind_Investment_Policy.pdf",
+  "document_id": "6e0c02f088ef8ae4705e",
+  "status": "completed",
+  "parser": "LlamaParse",
+  "fallback_reason": null,
+  "tables_found": 0,
+  "chart_images_read": 0,
+  "table_rows": 0,
+  "answers": [
+   {
+    "question": "List the limits from strictest to loosest",
+    "route": "RAG",
+    "latency_s": 2.21,
+    "answer": "The policy's limits, strictest first (a lower cap or a higher minimum is stricter):\n\n1. Single stock limit: no single stock may exceed 8% of the portfolio. [S1] — Do not go above 8% here; more than that breaks the policy.\n2. Small-cap cap: small-cap companies are capped at 15% of the portfolio. [S1] — Do not go above 15% here; more than that breaks the policy.\n3. International cap: overseas assets must not exceed 20% of the portfolio. [S1] — Do not go above 20% here; more than that breaks the policy.\n4. Sector limit: exposure to any one sector must not exceed 25% of the portfolio. [S1] — Do not go above 25% here; more than that breaks the policy.\n5. Debt floor: a minimum of 30% of the portfolio must be in high-grade debt. [S1] — Keep at least 30% for this; less than that breaks the policy.\n6. Cash buffer: keep at least 5% of the portfolio in cash or liquid funds. [S1] — Keep at least 5% for this; less than that breaks the policy.",
+    "pages": [
+     1
+    ],
+    "card_types": [
+     "exact"
+    ],
+    "marker": "QUOTED · sorted from the policy pages",
+    "chart_pages": []
+   }
+  ],
+  "tables": [],
+  "key_numbers": {
+   "document_id": "6e0c02f088ef8ae4705e",
+   "found": [],
+   "not_in_document": [
+    "Revenue",
+    "EBITDA",
+    "EBITDA margin",
+    "Net profit",
+    "EPS",
+    "Operating cash flow",
+    "Total debt",
+    "Return on equity"
+   ],
+   "chosen": [],
+   "available_metrics": [
+    "Breach correction deadline",
+    "Breach reporting deadline",
+    "Cash buffer",
+    "Debt floor",
+    "International cap",
+    "Sector limit",
+    "Single stock limit",
+    "Small-cap cap"
+   ],
+   "suggested_questions": [],
+   "choices_available": true
+  }
+ },
+ {
+  "document": "Northwind_Revenue_Chart.pdf",
+  "document_id": "68165f75199d9b0b26f7",
+  "status": "completed",
+  "parser": "LlamaParse",
+  "fallback_reason": null,
+  "tables_found": 2,
+  "chart_images_read": 1,
+  "table_rows": 4,
+  "answers": [
+   {
+    "question": "What revenue values does the chart show for each quarter?",
+    "route": "SQL",
+    "latency_s": 0.36,
+    "answer": "Q2 FY27 is the largest (2,860 ₹ cr).\n\nValues (Revenue (Rs crore)): Q3 FY26: 2,410 ₹ cr; Q4 FY26: 2,575 ₹ cr; Q1 FY27: 2,690 ₹ cr; Q2 FY27: 2,860 ₹ cr.\n\nChart: \"Northwind Foods — Revenue by quarter (Rs crore)\", page 1 [table-68165f75199d9b0b26f7-p1-t1].",
+    "pages": [
+     1
+    ],
+    "card_types": [
+     "chart"
+    ],
+    "marker": null,
+    "chart_pages": [
+     1
+    ]
+   },
+   {
+    "question": "Show a chart of revenue by quarter",
+    "route": "SQL",
+    "latency_s": 0.38,
+    "answer": "Q2 FY27 is the largest (2,860 ₹ cr).\n\nValues (Revenue (Rs crore)): Q3 FY26: 2,410 ₹ cr; Q4 FY26: 2,575 ₹ cr; Q1 FY27: 2,690 ₹ cr; Q2 FY27: 2,860 ₹ cr.\n\nChart: \"Northwind Foods — Revenue by quarter (Rs crore)\", page 1 [table-68165f75199d9b0b26f7-p1-t1].",
+    "pages": [
+     1
+    ],
+    "card_types": [
+     "chart"
+    ],
+    "marker": null,
+    "chart_pages": [
+     1
+    ]
+   }
+  ],
+  "tables": [
+   {
+    "table_id": "p1-t1",
+    "title": "Northwind Foods — Revenue by quarter (Rs crore)",
+    "page": 1,
+    "rows": 4,
+    "source": "table",
+    "columns": [
+     "Revenue (Rs crore)"
+    ]
+   }
+  ],
+  "key_numbers": {
+   "document_id": "68165f75199d9b0b26f7",
+   "found": [
+    {
+     "name": "Revenue",
+     "value": 26900000000.0,
+     "unit": "INR",
+     "period": "FY2027",
+     "page": 1,
+     "source": "metrics",
+     "prior": 24100000000.0,
+     "prior_period": "FY2026",
+     "change": {
+      "value": 11.6,
+      "unit": "%"
+     }
+    }
+   ],
+   "not_in_document": [
+    "EBITDA",
+    "EBITDA margin",
+    "Net profit",
+    "EPS",
+    "Operating cash flow",
+    "Total debt",
+    "Return on equity"
+   ],
+   "chosen": [],
+   "available_metrics": [
+    "Q1 FY27",
+    "Q2 FY27",
+    "Q3 FY26",
+    "Q4 FY26",
+    "Total Revenue"
+   ],
+   "suggested_questions": [
+    "Rank the quarters in Northwind Foods — Revenue by quarter by Revenue (Rs crore)",
+    "Show a chart of Northwind Foods — Revenue by quarter"
+   ],
+   "choices_available": true
+  }
+ }
+]

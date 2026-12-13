@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FinDoc mobile – Admin console SLOs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7A67}a:hover{color:#085E50}
+button,input{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F7F9FC;font-family:Inter,Arial,sans-serif;color:#0F1A2B;display:flex;flex-direction:column">
+<header style="height:60px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px;background:#FFFFFF;border-bottom:1px solid #E3E8EF">
+<a href="More.dc.html" aria-label="Back to More" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F1A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<svg width="28" height="28" viewBox="0 0 200 200" role="img" aria-label="FinDoc logo"><rect x="8" y="8" width="184" height="184" rx="46" fill="#0B1428" stroke="#2F6FE8" stroke-width="10"/><path d="M80 168 V72 Q80 40 112 40 H132" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/><path d="M36 130 L82 112 L108 122 L156 84" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 76 H164 V112" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1 style="margin:0 0 0 10px;flex:1;font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:700">Admin console</h1>
+<span style="margin-right:8px;font-size:12px;font-weight:600;color:#FFFFFF;background:#0F1A2B;padding:4px 10px;border-radius:10px">Admin</span>
+</header>
+<main style="flex:1;min-height:0;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div role="tablist" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#EAEFF5;border-radius:14px;padding:4px;gap:4px">
+<button role="tab" aria-selected="false" style="height:38px;border:none;border-radius:10px;background:transparent;font-size:14px;font-weight:500;color:#4A5568">Overview</button>
+<button role="tab" aria-selected="true" style="height:38px;border:none;border-radius:10px;background:#FFFFFF;font-size:14px;font-weight:600;color:#0F1A2B">SLOs</button>
+<a href="ReviewQueue.dc.html" role="tab" aria-selected="false" style="height:38px;border-radius:10px;font-size:14px;font-weight:500;color:#4A5568;text-decoration:none;display:flex;align-items:center;justify-content:center">Reviews</a>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<div style="background:#FFFFFF;border:1px solid #E3E8EF;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:700;color:#0B7A67">16/19</span><span style="font-size:12px;color:#4A5568">SLOs met</span></div>
+<div style="background:#FFFFFF;border:1px solid #E3E8EF;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:700">$0.002</span><span style="font-size:12px;color:#4A5568">per question</span></div>
+<div style="background:#FFF6E8;border:1px solid #F1C98A;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:2px"><span style="font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:700;color:#8A4A06">16</span><span style="font-size:12px;color:#8A4A06">open reviews</span></div>
+</div>
+<section style="background:#FFFFFF;border:1px solid #E3E8EF;border-radius:18px;padding:4px 16px;display:flex;flex-direction:column">
+<div style="padding:12px 0;border-bottom:1px solid #EEF1F5;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">Faithfulness</b><span style="font-weight:600;color:#0B7A67">0.81 · met</span></div><div style="position:relative;height:8px;border-radius:4px;background:#EEF1F5"><div style="width:81%;height:8px;border-radius:4px;background:#0B7A67"></div><div style="position:absolute;left:80%;top:-3px;width:2px;height:14px;background:#0F1A2B"></div></div><span style="font-size:12px;color:#4A5568">Target ≥ 0.80</span></div>
+<div style="padding:12px 0;border-bottom:1px solid #EEF1F5;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">#3 Context precision</b><span style="font-weight:600;color:#B45309">0.60 · missed</span></div><div style="position:relative;height:8px;border-radius:4px;background:#EEF1F5"><div style="width:60%;height:8px;border-radius:4px;background:#D97706"></div><div style="position:absolute;left:70%;top:-3px;width:2px;height:14px;background:#0F1A2B"></div></div><span style="font-size:12px;color:#4A5568">Target ≥ 0.70</span></div>
+<div style="padding:12px 0;border-bottom:1px solid #EEF1F5;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">Guardrail effectiveness</b><span style="font-weight:600;color:#0B7A67">1.00 · met</span></div><div style="position:relative;height:8px;border-radius:4px;background:#EEF1F5"><div style="width:100%;height:8px;border-radius:4px;background:#0B7A67"></div></div><span style="font-size:12px;color:#4A5568">Target = 1.0</span></div>
+<div style="padding:12px 0;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-size:14px"><b style="font-weight:600">Latency (first text, p50)</b><span style="font-weight:600;color:#0B7A67">0.09 s · met</span></div><div style="position:relative;height:8px;border-radius:4px;background:#EEF1F5"><div style="width:5%;height:8px;border-radius:4px;background:#0B7A67"></div><div style="position:absolute;left:99%;top:-3px;width:2px;height:14px;background:#0F1A2B"></div></div><span style="font-size:12px;color:#4A5568">Target ≤ 2.0 s</span></div>
+</section>
+<section style="background:#FFFFFF;border:1px solid #E3E8EF;border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">
+<label for="wi" style="font-size:14px;font-weight:600">What-if: change a target</label>
+<div style="display:flex;gap:8px"><input id="wi" value="Context precision ≥ 0.60" style="flex:1;min-width:0;height:42px;border:1px solid #C9D3E0;border-radius:12px;padding:0 12px;font-size:14px;color:#0F1A2B"><button style="height:42px;padding:0 14px;border:none;border-radius:12px;background:#0F1A2B;color:#FFFFFF;font-size:14px;font-weight:600">Preview</button></div>
+<span style="font-size:12px;color:#4A5568">Preview only · targets live in slo_config.yaml</span>
+</section>
+</main>
+<nav aria-label="Main" style="height:72px;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFFFFF;border-top:1px solid #E3E8EF">
+<a href="Main.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B7F;font-size:11px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</a>
+<a href="Markets.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B7F;font-size:11px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Markets</a>
+<a href="Board.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B7F;font-size:11px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.8.4 5 2.4 5 5.7"/></svg>Board</a>
+<a href="Portfolio.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B7F;font-size:11px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9"/><path d="M21 12a9 9 0 1 1-9-9"/></svg>Portfolio</a>
+<a href="More.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#0B7A67;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>More</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

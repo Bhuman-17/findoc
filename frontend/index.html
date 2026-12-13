@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#070D1A" />
+    <title>FinDoc Analyzer</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="16x16" href="/favicon-16.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="32x32" href="/favicon-32.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+    <!-- Boot animation (Mobile v3, design Splash.dc.html). Inline so it paints before the JS bundle: no white flash.
+         The app's own stylesheets load after this block and take over html/body once the app renders. -->
+    <style id="fd-boot-style">
+      html,body{background:#070D1A;margin:0}
+      #fd-splash{position:fixed;inset:0;z-index:2147483000;background:#070D1A;color:#F1F5FB;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;opacity:1;transition:opacity .25s ease}
+      #fd-splash.fd-out{opacity:0;pointer-events:none}
+      #fd-splash .fd-glow{position:absolute;left:50%;top:38%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;
+        background:radial-gradient(closest-side,rgba(47,111,232,.22),rgba(7,13,26,0));pointer-events:none}
+      #fd-splash .fd-mark{position:relative;width:132px;height:132px}
+      #fd-splash .fd-ring{position:absolute;inset:-6px;border-radius:44px;border:2px solid #2DD4BF}
+      #fd-splash .fd-tile{position:absolute;inset:0;border-radius:36px;overflow:hidden}
+      #fd-splash .fd-sweep{position:absolute;top:-20px;left:0;width:46px;height:180px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0))}
+      #fd-splash .fd-name{margin:30px 0 0;font-size:40px;font-weight:700;letter-spacing:-.8px;line-height:1.1}
+      #fd-splash .fd-name span{color:#2DD4BF}
+      #fd-splash .fd-tag{margin:8px 0 0;font-size:12.5px;font-weight:600;text-transform:uppercase;letter-spacing:2.4px;color:#93A3BD}
+      #fd-splash .fd-dots{position:absolute;bottom:calc(72px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;opacity:0;transition:opacity .2s}
+      #fd-splash.fd-wait .fd-dots{opacity:1}
+      #fd-splash .fd-dots span{width:6px;height:6px;border-radius:3px;background:#2DD4BF;animation:fdDot 1.2s infinite}
+      #fd-splash .fd-dots span:nth-child(2){animation-delay:.2s}
+      #fd-splash .fd-dots span:nth-child(3){animation-delay:.4s}
+      /* One pass, ~1.6 s (the design canvas loops its 3.6 s cycle; the app plays it once). */
+      #fd-splash .fd-once{animation-duration:1.6s;animation-iteration-count:1;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+      #fd-splash .fd-tile.fd-once{animation-name:fdPop}
+      #fd-splash .fd-ring.fd-once{animation-name:fdRing}
+      #fd-splash .fd-arrow.fd-once{stroke-dasharray:260;animation-name:fdDraw}
+      #fd-splash .fd-head.fd-once{animation-name:fdHead}
+      #fd-splash .fd-sweep.fd-once{animation-name:fdSweep}
+      #fd-splash .fd-name.fd-once{animation-name:fdRise}
+      #fd-splash .fd-tag.fd-once{animation-name:fdTag}
+      @keyframes fdPop{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.06)}40%,100%{opacity:1;transform:scale(1)}}
+      @keyframes fdRing{0%,20%{opacity:0;transform:scale(.7)}28%{opacity:.7}70%,100%{opacity:0;transform:scale(1.9)}}
+      @keyframes fdDraw{0%,18%{stroke-dashoffset:260}60%,100%{stroke-dashoffset:0}}
+      @keyframes fdHead{0%,52%{opacity:0}64%,100%{opacity:1}}
+      @keyframes fdSweep{0%,60%{transform:translateX(-160px) skewX(-20deg)}92%,100%{transform:translateX(220px) skewX(-20deg)}}
+      @keyframes fdRise{0%,45%{opacity:0;transform:translateY(14px)}72%,100%{opacity:1;transform:translateY(0)}}
+      @keyframes fdTag{0%,58%{opacity:0;letter-spacing:6px}88%,100%{opacity:1;letter-spacing:2.4px}}
+      @keyframes fdDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+      /* Reduced motion: no animation; the static logo stays until the app has mounted, then fades. */
+      #fd-splash.fd-static .fd-once{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;letter-spacing:2.4px}
+      #fd-splash.fd-static .fd-ring,#fd-splash.fd-static .fd-sweep{display:none}
+      #fd-splash.fd-static .fd-dots span{animation:none}
+      @media (prefers-reduced-motion: reduce){#fd-splash{transition:none}#fd-splash .fd-once{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+    </style>
+  </head>
+  <body>
+    <div id="fd-splash" role="status" aria-label="Loading FinDoc">
+      <div class="fd-glow" aria-hidden="true"></div>
+      <div class="fd-mark" aria-hidden="true">
+        <div class="fd-ring fd-once"></div>
+        <div class="fd-tile fd-once">
+          <svg width="132" height="132" viewBox="0 0 200 200" focusable="false">
+            <rect x="8" y="8" width="184" height="184" rx="46" fill="#0B1428" stroke="#2F6FE8" stroke-width="10"/>
+            <path d="M80 168 V72 Q80 40 112 40 H132" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+            <path class="fd-arrow fd-once" d="M36 130 L82 112 L108 122 L156 84" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+            <path class="fd-head fd-once" d="M128 76 H164 V112" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="fd-sweep fd-once"></div>
+        </div>
+      </div>
+      <p class="fd-name fd-once" aria-hidden="true">Fin<span>Doc</span></p>
+      <p class="fd-tag fd-once" aria-hidden="true">AI analyst for Indian markets</p>
+      <div class="fd-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <script id="fd-boot-script">
+      /* Splash controller. Leaves when BOTH the animation has played (1.6 s) AND React has mounted
+         ("findoc:mounted" from main.jsx); while the app is still loading the logo stays with three dots; hard cap 4 s.
+         Once per browser session; a signed-in user opening a new tab goes straight in. Never waits on the network. */
+      (function (w, d) {
+        var el = d.getElementById('fd-splash');
+        if (!el) return;
+        var store = function (kind, key, value) {
+          try { var s = w[kind]; if (value === undefined) return s.getItem(key); s.setItem(key, value); } catch (e) { return null; }
+          return null;
+        };
+        var drop = function () { if (el.parentNode) el.parentNode.removeChild(el); };
+        if (store('sessionStorage', 'findoc.splash.seen') === '1' || store('localStorage', 'findoc.signedIn') === '1') {
+          drop(); w.__fdSplash = { skipped: true }; return;
+        }
+        store('sessionStorage', 'findoc.splash.seen', '1');
+        var reduce = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+        var played = reduce, mounted = !!w.__fdMounted, leaving = false;
+        if (reduce) el.classList.add('fd-static');
+        var leave = function () {
+          if (leaving) return; leaving = true;
+          el.classList.add('fd-out');
+          w.setTimeout(drop, reduce ? 0 : 250);
+        };
+        var check = function () { if (played && mounted) leave(); else if (played) el.classList.add('fd-wait'); };
+        if (!reduce) w.setTimeout(function () { played = true; check(); }, 1600);
+        w.addEventListener('findoc:mounted', function () { mounted = true; check(); });
+        w.setTimeout(leave, 4000);
+        w.__fdSplash = { leave: leave };
+        check();
+      })(window, document);
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

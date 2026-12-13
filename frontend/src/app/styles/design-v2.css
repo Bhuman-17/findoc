@@ -1,0 +1,215 @@
+/* FinDoc Design v2 (12 Nov 2026), Stage A: shared sidebar and answer parts.
+   Uses the release 11 tokens (--a-*) so dark and light stay one system. Loaded last. */
+
+.app-shell{--v2-side:#0C1424;--v2-side-line:#1B2638;--v2-nav:#A7B4C7;--v2-nav-active:#16233A;--v2-warn-bg:#2A1E10;--v2-warn:#F2A65A;
+  --v2-ok-bg:#10261F;--v2-ok:#7FD1B9;--v2-danger-bg:#2A1416;--v2-danger:#FF9AA6}
+:root[data-theme="light"] .app-shell{--v2-side:#EEF2F7;--v2-side-line:#DFE6EF;--v2-nav:#334155;--v2-nav-active:#DCE6F5;--v2-warn-bg:#FDEBD3;
+  --v2-warn:#8A4304;--v2-ok-bg:#DDF3EA;--v2-ok:#05603F;--v2-danger-bg:#FDE2E4;--v2-danger:#9F1239}
+
+/* ---- sidebar ----------------------------------------------------------------------------- */
+.fd-r10 .sidebar.sidebar-v2{background:var(--v2-side)!important;border-right:1px solid var(--v2-side-line)!important;padding:16px 12px 12px!important;gap:8px!important;display:flex;flex-direction:column;overflow:hidden!important}
+.fd-r10 .sidebar-v2 > *{flex:none}
+.fd-r10 .brand-v2{display:flex;align-items:center;gap:10px;padding:2px 6px 8px}
+.fd-r10 .brand-v2 h1{margin:0;font:700 19px/1 Inter,system-ui,sans-serif;letter-spacing:-.01em;color:var(--a-text)}
+.fd-r10 .brand-f{width:32px;height:32px;border-radius:9px;background:var(--a-accent);color:#0A1120;display:grid;place-items:center;font:800 16px Inter,sans-serif}
+:root[data-theme="light"] .fd-r10 .brand-f{color:#fff}
+.fd-r10 .sidebar-v2 .new-analysis{height:42px;border-radius:10px;border:1px solid var(--a-line-2)!important;background:var(--a-panel)!important;color:var(--a-text)!important;font:600 14px Inter,sans-serif;display:flex;align-items:center;gap:8px;padding:0 14px;box-shadow:none!important}
+.fd-r10 .sidebar-v2 .side-nav button{height:38px;color:var(--v2-nav)!important;background:transparent!important}
+.fd-r10 .sidebar-v2 .side-nav button:hover{background:var(--a-hover)!important;color:var(--a-text)!important}
+.fd-r10 .sidebar-v2 .side-nav button.active{background:var(--v2-nav-active)!important;color:var(--a-text)!important;font-weight:600}
+.fd-r10 .sidebar-v2 .role-nav{margin-top:-2px}
+.fd-r10 .nav-count{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--v2-warn-bg);color:var(--v2-warn);font:700 11px/20px Inter,sans-serif;text-align:center}
+.fd-r10 .sidebar-divider{height:1px;background:var(--v2-side-line);margin:6px 4px}
+
+/* Recent chats: search, grouped labels, hover controls. Only this list scrolls. */
+.fd-r10 .sidebar-v2 .conversation-history{flex:1 1 auto!important;min-height:0;max-height:none!important;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.fd-r10 .chat-search{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border-radius:9px;background:var(--a-panel-2);border:1px solid transparent;color:var(--a-faint)}
+.fd-r10 .chat-search:focus-within{border-color:var(--a-accent)}
+.fd-r10 .chat-search input{flex:1;min-width:0;border:0!important;outline:0;background:transparent!important;color:var(--a-text)!important;font:13px Inter,sans-serif;padding:0!important;box-shadow:none!important;height:auto!important}
+.fd-r10 .sidebar-v2 .conversation-list{flex:1;min-height:0;overflow-y:auto;padding-right:2px}
+.fd-r10 .conversation-group-label{padding:10px 10px 4px;font:600 11.5px Inter,sans-serif;color:var(--a-faint)}
+.fd-r10 .sidebar-v2 .conversation-history-row{display:flex;align-items:center;gap:2px;border-radius:8px;padding-right:4px}
+.fd-r10 .sidebar-v2 .conversation-history-row:hover,.fd-r10 .sidebar-v2 .conversation-history-row.active{background:var(--a-hover)}
+.fd-r10 .sidebar-v2 .conversation-history-row.active{background:var(--v2-nav-active)}
+.fd-r10 .sidebar-v2 .conversation{flex:1;min-width:0;display:block;height:34px;padding:0 10px!important;border:0!important;background:transparent!important;text-align:left;color:var(--a-soft)!important;font:400 13px Inter,sans-serif;cursor:pointer;box-shadow:none!important}
+.fd-r10 .sidebar-v2 .conversation > span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:inherit!important}
+.fd-r10 .sidebar-v2 .conversation-control{width:26px;height:26px;border:0;border-radius:6px;background:transparent;color:var(--a-faint);display:grid;place-items:center;opacity:0;cursor:pointer}
+.fd-r10 .sidebar-v2 .conversation-history-row:hover .conversation-control,.fd-r10 .sidebar-v2 .conversation-history-row.active .conversation-control,.fd-r10 .sidebar-v2 .conversation-control:focus-visible{opacity:1}
+.fd-r10 .sidebar-v2 .conversation-control:hover{color:var(--a-text);background:var(--a-panel)}
+@media (hover:none){.fd-r10 .sidebar-v2 .conversation-control{opacity:1}}
+
+/* Compact profile card pinned at the bottom with role badge and account menu. */
+.fd-r10 .sidebar-v2 .profile-v2{position:relative!important;bottom:auto!important;box-shadow:none!important;margin-top:auto;display:flex!important;align-items:center;gap:10px;padding:10px 10px!important;border-radius:12px;border:1px solid var(--a-line)!important;background:var(--a-panel)!important}
+.fd-r10 .profile-avatar{flex:none;width:32px;height:32px;border-radius:50%;background:var(--a-chip);color:var(--a-chip-ink);display:grid;place-items:center;font:700 13px Inter,sans-serif}
+.fd-r10 .profile-copy{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.fd-r10 .profile-copy strong{max-width:100%;font:600 13px Inter,sans-serif;color:var(--a-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-r10 .profile-copy .role-badge{font:600 11px Inter,sans-serif;padding:2px 8px;border-radius:999px}
+.fd-r10 .profile-menu-wrap{position:relative}
+.fd-r10 .profile-more{width:32px;height:32px;border:0;border-radius:8px;background:transparent;color:var(--a-muted);display:grid;place-items:center;cursor:pointer}
+.fd-r10 .profile-more:hover,.fd-r10 .profile-more[aria-expanded="true"]{background:var(--a-hover);color:var(--a-text)}
+.fd-r10 .profile-menu{position:absolute;right:0;bottom:40px;z-index:40;width:236px;padding:8px;border-radius:12px;border:1px solid var(--a-line-2);background:var(--a-panel);box-shadow:0 12px 32px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:2px}
+:root[data-theme="light"] .fd-r10 .profile-menu{box-shadow:0 12px 32px rgba(15,23,42,.14)}
+.fd-r10 .profile-menu-note{margin:2px 6px 6px;font:12px/1.45 Inter,sans-serif;color:var(--a-muted)}
+.fd-r10 .profile-menu button{display:flex;align-items:center;gap:8px;height:36px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--a-text);font:500 13px Inter,sans-serif;cursor:pointer;text-align:left}
+.fd-r10 .profile-menu button:hover,.fd-r10 .profile-menu button:focus-visible{background:var(--a-hover)}
+.fd-r10 .sidebar-v2 :is(.sidebar-foot,.document-list,.upload-btn,.docs-heading,.quality-btn){display:none!important}
+
+/* My reports keeps the document list (select + delete) that left the sidebar. */
+.fd-r10 .my-documents{order:-1;padding:14px 16px;border-radius:14px;border:1px solid var(--a-line);background:var(--a-panel);display:flex;flex-direction:column;gap:10px}
+.fd-r10 .my-documents-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fd-r10 .my-documents-head h2{margin:0;font:600 15px Inter,sans-serif;color:var(--a-text)}
+.fd-r10 .my-documents .document-list{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;max-height:none!important;overflow:visible!important}
+.fd-r10 .my-documents .upload-btn{display:inline-flex!important}
+
+/* ---- answers ----------------------------------------------------------------------------- */
+.fd-r10 .message-row.assistant .message-meta .answered-in{font:12px Inter,sans-serif;color:var(--a-faint)!important;background:transparent!important;border:0!important;padding:0!important}
+.fd-r10 .message-row.assistant .message-meta > span[data-evidence-status="danger"]{background:var(--v2-danger-bg);color:var(--v2-danger)!important;border-color:transparent}
+.fd-r10 .answer-headline .rich-answer{font-family:'Space Grotesk',Inter,system-ui,sans-serif!important}
+.fd-r10 .answer-headline .rich-answer p{margin:2px 0 14px!important;font-size:22px!important;line-height:1.35!important;font-weight:600!important;letter-spacing:-.01em;color:var(--a-text)!important}
+.fd-r10 .answer-headline .cite-chip{font-size:11px!important;vertical-align:4px}
+@media (max-width:640px){.fd-r10 .answer-headline .rich-answer p{font-size:18px!important}}
+
+/* Off-topic and safety replies: one bordered card, label inside, suggestions inside (design p15). */
+.fd-r10 .message-row.answer-boxed .message-wrap{padding:14px 16px 12px;border-radius:14px;border:1px solid var(--a-line);background:var(--a-panel)}
+.fd-r10 .message-row.answer-boxed .message-bubble{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
+.fd-r10 .message-row.answer-boxed .answer-toolbar{display:none}
+.fd-r10 .message-row.answer-boxed .followup-chips{margin-top:6px}
+
+/* News timeline (design p9) */
+.fd-r10 .news-timeline ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.fd-r10 .news-timeline li{display:grid;grid-template-columns:86px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--a-line)}
+.fd-r10 .news-timeline li:first-child{border-top:0}
+.fd-r10 .news-timeline time{font:12.5px Inter,sans-serif;color:var(--a-faint);padding-top:2px}
+.fd-r10 .news-timeline p{margin:0;font:600 14.5px/1.45 Inter,sans-serif;color:var(--a-text)}
+.fd-r10 .news-timeline p a{color:inherit;text-decoration:none}.fd-r10 .news-timeline p a:hover{text-decoration:underline}
+.fd-r10 .news-timeline small{display:block;margin-top:3px;font:12.5px Inter,sans-serif;color:var(--a-faint)}
+@media (max-width:640px){.fd-r10 .news-timeline li{grid-template-columns:1fr;gap:4px}}
+
+/* Quoted page panel (design p10) */
+.fd-r10 .doc-quote{margin-top:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--a-line);background:var(--a-panel);display:flex;flex-direction:column;gap:10px;max-width:460px}
+.fd-r10 .doc-quote-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fd-r10 .doc-quote-head strong{font:600 13px Inter,sans-serif;color:var(--a-text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fd-r10 .doc-quote blockquote{margin:0;padding:12px 14px;border-radius:10px;background:var(--a-panel-2);font:13.5px/1.6 Inter,sans-serif;color:var(--a-soft);border:0}
+.fd-r10 .doc-quote-actions{display:flex;flex-wrap:wrap;gap:8px}
+.fd-r10 .doc-quote-actions button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--a-line-2);background:transparent;color:var(--a-text);font:600 13px Inter,sans-serif;cursor:pointer}
+.fd-r10 .doc-quote-actions button.ghost{border-color:transparent;color:var(--a-muted)}
+.fd-r10 .doc-quote-actions button:hover{background:var(--a-hover)}
+
+/* The headline is now explicit (.answer-headline). Body text, including boxed off-topic/safety replies,
+   is plain: the release 10/11 "first paragraph = headline" rule no longer applies to it. */
+.fd-r10 .message-bubble > .rich-answer.assistant-answer > p:first-child{font-family:Inter,system-ui,sans-serif!important;font-size:15px!important;line-height:1.6!important;font-weight:400!important;letter-spacing:0!important;color:var(--a-soft)!important;margin-bottom:10px!important}
+.fd-r10 .message-row.answer-boxed .rich-answer p{font-size:15px!important}
+/* Ask FinDoc matches the design: no global ticker strip above the chat (Markets & news keeps it). */
+.fd-r10.view-assistant .market-ribbon{display:none!important}
+
+/* EMI donut and yearly bars (design p8) */
+.fd-r10 .emi-charts{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,2fr);gap:12px;margin-top:4px}
+.fd-r10 .emi-charts figure{margin:0;padding:14px;border-radius:12px;border:1px solid var(--a-line);background:var(--a-panel-2);display:flex;flex-direction:column;gap:8px;min-width:0}
+.fd-r10 .emi-charts figcaption{font:600 13.5px Inter,sans-serif;color:var(--a-text)}
+.fd-r10 .emi-donut-body{position:relative;width:150px;height:150px;align-self:center}
+.fd-r10 .emi-donut-center{position:absolute;inset:0;display:grid;place-items:center;font:700 17px Inter,sans-serif;color:var(--a-text)}
+.fd-r10 .emi-charts .answer-chart-legend span{display:inline-flex;align-items:center;gap:6px}
+.fd-r10 .emi-charts .answer-chart-legend i{width:10px;height:3px;border-radius:2px;display:inline-block}
+@media (max-width:720px){.fd-r10 .emi-charts{grid-template-columns:1fr}}
+
+/* ---- Part 0.1: Recent list (p17) -------------------------------------------------------------
+   Old caps (layout.css 180 px, redesign.css 236 px) made a small box with OS scroll arrows and
+   scrolled the search box away. Now: search fixed above, one list fills the space, thin scrollbar
+   on hover only, titles full width, controls overlay the row end. */
+.fd-r10 .sidebar-v2 .conversation-history{overflow:hidden!important;max-height:none!important}
+.fd-r10 .sidebar-v2 .conversation-list{max-height:none!important;overflow-y:auto!important;overflow-x:hidden;padding-right:0!important;
+  scrollbar-width:thin;scrollbar-color:transparent transparent}
+.fd-r10 .sidebar-v2 .conversation-list:hover,.fd-r10 .sidebar-v2 .conversation-list:focus-within{scrollbar-color:var(--a-line-2) transparent}
+.fd-r10 .sidebar-v2 .conversation-list::-webkit-scrollbar{width:6px}
+.fd-r10 .sidebar-v2 .conversation-list::-webkit-scrollbar-button{display:none;height:0;width:0}
+.fd-r10 .sidebar-v2 .conversation-list::-webkit-scrollbar-track{background:transparent}
+.fd-r10 .sidebar-v2 .conversation-list::-webkit-scrollbar-thumb{background:transparent;border-radius:6px}
+.fd-r10 .sidebar-v2 .conversation-list:hover::-webkit-scrollbar-thumb{background:var(--a-line-2)}
+.fd-r10 .sidebar-v2 .chat-search{flex:none}
+.fd-r10 .sidebar-v2 .conversation-group-label{position:static}
+.fd-r10 .sidebar-v2 .conversation-history-row{position:relative;padding-right:0!important;gap:0!important}
+.fd-r10 .sidebar-v2 .conversation-history-row .conversation{width:100%;flex:1 1 auto}
+.fd-r10 .sidebar-v2 .conversation-controls{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;gap:2px;padding-left:18px;
+  background:linear-gradient(90deg,transparent,var(--a-hover) 16px);border-radius:0 8px 8px 0;opacity:0;pointer-events:none}
+.fd-r10 .sidebar-v2 .conversation-history-row.active .conversation-controls{background:linear-gradient(90deg,transparent,var(--v2-nav-active) 16px)}
+.fd-r10 .sidebar-v2 .conversation-history-row:hover .conversation-controls,.fd-r10 .sidebar-v2 .conversation-history-row:focus-within .conversation-controls{opacity:1;pointer-events:auto}
+.fd-r10 .sidebar-v2 .conversation-controls .conversation-control{opacity:1!important}
+.fd-r10 .sidebar-v2 .conversation:focus-visible{outline:2px solid var(--a-accent);outline-offset:-2px;border-radius:8px}
+@media (hover:none){.fd-r10 .sidebar-v2 .conversation-history-row.active .conversation-controls{opacity:1;pointer-events:auto}}
+
+/* ---- Part 0.2: "Add a document" ------------------------------------------------------------ */
+.fd-r10 .sidebar-v2 .add-document-btn{height:38px;border-radius:10px;border:1px dashed var(--a-line-2);background:transparent;color:var(--a-soft);font:500 13.5px Inter,sans-serif;display:flex;align-items:center;gap:8px;padding:0 14px;cursor:pointer}
+.fd-r10 .sidebar-v2 .add-document-btn:hover{background:var(--a-hover);color:var(--a-text);border-style:solid}
+.fd-r10 .add-doc-dialog{width:min(620px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;padding:20px;border-radius:16px;border:1px solid var(--a-line-2);background:var(--a-panel);color:var(--a-text);display:flex;flex-direction:column;gap:14px;outline:none;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+:root[data-theme="light"] .fd-r10 .add-doc-dialog{box-shadow:0 24px 60px rgba(15,23,42,.18)}
+.fd-r10 .add-doc-head{display:flex;align-items:center;justify-content:space-between}
+.fd-r10 .add-doc-head h2{margin:0;font:600 18px Inter,sans-serif}
+.fd-r10 .add-doc-drop{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:18px;border-radius:14px;border:1.5px dashed var(--a-line-2);background:var(--a-panel-2);color:var(--a-link)}
+.fd-r10 .add-doc-drop.dragging{border-color:var(--a-accent);background:var(--a-hover)}
+.fd-r10 .add-doc-drop > div{flex:1;min-width:220px;display:flex;flex-direction:column;gap:3px}
+.fd-r10 .add-doc-drop strong{font:600 14.5px Inter,sans-serif;color:var(--a-text)}
+.fd-r10 .add-doc-drop span{font:13px Inter,sans-serif;color:var(--a-muted)}
+.fd-r10 .add-doc-choose{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--a-line-2);background:var(--a-panel);color:var(--a-text);font:600 14px Inter,sans-serif;cursor:pointer}
+.fd-r10 .add-doc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.fd-r10 .add-doc-list > li{padding:12px 14px;border-radius:12px;border:1px solid var(--a-line);display:flex;flex-direction:column;gap:8px}
+.fd-r10 .add-doc-list > li.ready{border-color:color-mix(in srgb,var(--a-pos) 45%,var(--a-line))}
+.fd-r10 .add-doc-list > li.failed{border-color:color-mix(in srgb,var(--a-neg) 45%,var(--a-line))}
+.fd-r10 .add-doc-file{display:flex;align-items:center;gap:8px;min-width:0}
+.fd-r10 .add-doc-file strong{flex:1;min-width:0;font:600 13.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fd-r10 .add-doc-file span{font:12.5px Inter,sans-serif;color:var(--a-muted)}
+.fd-r10 .add-doc-bar{height:6px;border-radius:6px;background:var(--a-panel-2);overflow:hidden}
+.fd-r10 .add-doc-bar i{display:block;height:100%;background:var(--a-accent);border-radius:6px;transition:width .4s ease}
+@media (prefers-reduced-motion:reduce){.fd-r10 .add-doc-bar i{transition:none}}
+.fd-r10 .add-doc-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 14px;font:12.5px Inter,sans-serif;color:var(--a-faint)}
+.fd-r10 .add-doc-steps li{display:inline-flex;align-items:center;gap:5px}
+.fd-r10 .add-doc-steps li.done{color:var(--a-pos)}.fd-r10 .add-doc-steps li.now{color:var(--a-text);font-weight:600}
+.fd-r10 .add-doc-steps .dot{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.5}
+.fd-r10 .add-doc-steps li.now .dot{opacity:1;background:var(--a-accent)}
+.fd-r10 .add-doc-eta{margin:6px 0 0;font:12.5px Inter,sans-serif;color:var(--a-muted,#6b7280)}
+.fd-r10 .add-doc-error{margin:0;display:flex;align-items:center;gap:6px;font:13px Inter,sans-serif;color:var(--a-neg)}
+.fd-r10 .add-doc-actions{display:flex;flex-wrap:wrap;gap:8px}
+.fd-r10 .add-doc-actions button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--a-line-2);background:transparent;color:var(--a-text);font:600 13px Inter,sans-serif;cursor:pointer}
+.fd-r10 .add-doc-actions button.primary{background:var(--a-accent);border-color:var(--a-accent);color:#fff}
+
+/* ---- Part 0.4: decluttered pages -------------------------------------------------------- */
+.fd-r10 .market-strip{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 14px;border-radius:12px;border:1px solid var(--a-line);background:var(--a-panel);margin-bottom:12px}
+.fd-r10 .market-strip-item{display:inline-flex;align-items:baseline;gap:6px;font:13px Inter,sans-serif;color:var(--a-soft)}
+.fd-r10 .market-strip-item b{font-weight:600;color:var(--a-text)}
+.fd-r10 .market-strip-item em{font-style:normal;font-weight:600}.fd-r10 .market-strip-item em.up{color:var(--a-pos)}.fd-r10 .market-strip-item em.down{color:var(--a-neg)}
+.fd-r10 .fx-tiles{background:var(--a-panel)!important;border:1px solid var(--a-line)!important;border-radius:14px!important;box-shadow:none!important;color:var(--a-text)!important}
+.fd-r10 .fx-tiles :is(.fx-card){background:var(--a-panel-2)!important;border:1px solid var(--a-line)!important;color:var(--a-text)!important}
+.fd-r10 .fx-tiles :is(span,small){color:var(--a-muted)!important}.fd-r10 .fx-tiles strong{color:var(--a-text)!important}
+.fd-r10 .text-button{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:9px;border:1px solid var(--a-line-2);background:var(--a-panel);color:var(--a-text);font:500 13px Inter,sans-serif;cursor:pointer}
+.fd-r10 .text-button:hover{background:var(--a-hover)}
+.fd-r10 .link-btn{border:0;background:transparent;color:var(--a-link);font:500 13px Inter,sans-serif;cursor:pointer;padding:6px 4px}
+.fd-r10 .link-btn:hover{text-decoration:underline}
+.fd-r10 .pr-pickers{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.fd-r10 .pr-pickers .pr-risk{display:flex;flex-direction:column;gap:6px;font:12px Inter,sans-serif;color:var(--a-muted)}
+.fd-r10 .pr-pickers .pr-risk select{height:42px;padding:0 10px;border-radius:10px;border:1px solid var(--a-line-2);background:var(--a-panel);color:var(--a-text)}
+/* Portfolio: one heading only ("Portfolio review"); the top bar keeps just its buttons. */
+.fd-r10.view-portfolio .topbar .company-title,.fd-r10.view-dashboard .topbar .company-icon{display:none!important}
+.fd-r10.view-portfolio .topbar,.fd-r10.view-dashboard .topbar{background:transparent!important;border:0!important;box-shadow:none!important}
+/* Quote card: price + day range + 52-week range (design p3) */
+.fd-r10 .kpi-grid.with-ranges{grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr))}
+.fd-r10 .range-tile span{font:13px Inter,sans-serif;color:var(--a-muted)}
+.fd-r10 .range-tile strong{font:600 17px Inter,sans-serif;color:var(--a-text);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.fd-r10 .kpi-grid.with-ranges{grid-template-columns:1fr 1fr}.fd-r10 .kpi-grid.with-ranges > :first-child{grid-column:1/-1}}
+/* P3.3 add a report from a PDF link */
+.fd-r10 .add-doc-link{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.fd-r10 .add-doc-link label{font-size:13px;color:var(--a-muted)}
+.fd-r10 .add-doc-link>div{display:flex;gap:8px;flex-wrap:wrap}
+.fd-r10 .add-doc-link input{flex:1 1 220px;min-width:0;height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--a-line-2);background:var(--a-panel);color:var(--a-text);font:14px Inter,sans-serif}
+.fd-r10 .add-doc-link button{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--a-line-2);background:var(--a-panel);color:var(--a-text);font:600 14px Inter,sans-serif;cursor:pointer}
+.fd-r10 .add-doc-link button:disabled{opacity:.5;cursor:default}
+/* P6.3 admin: agent registry table */
+.admin-agents{margin:14px 0}.admin-agents h3{margin:0 0 8px}.admin-table-wrap{overflow-x:auto}.admin-agents code{font-size:11px}
+.fd-r10 .add-doc-cancel{margin-top:6px;min-height:32px;padding:0 12px;border-radius:8px;border:1px solid var(--a-line-2);background:transparent;color:var(--a-text);font:500 13px Inter,sans-serif;cursor:pointer}
+.fd-r10 .report-examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--a-line);background:var(--a-panel)}
+.fd-r10 .report-examples span{font:600 12.5px Inter,sans-serif;color:var(--a-muted)}
+.fd-r10 .report-examples button{min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--a-line-2);background:var(--a-panel-2);color:var(--a-text);font:13px Inter,sans-serif;cursor:pointer}
+.fd-r10 .report-examples button:hover{background:var(--a-hover)}
+/* B-46: the account menu opens above the account card, aligned to its LEFT edge, so it never runs past the
+   viewport's left edge (it was anchored to the "..." button's right edge and cut off its first characters). */
+.fd-r10 .sidebar-v2 .profile-v2 .profile-menu-wrap{position:static}
+.fd-r10 .sidebar-v2 .profile-v2 .profile-menu{left:0;right:auto;bottom:calc(100% + 8px);width:100%;max-width:calc(100vw - 24px);box-sizing:border-box}
+.fd-r10 .sidebar-v2 .profile-v2 .profile-menu button{height:auto;min-height:36px;white-space:normal}

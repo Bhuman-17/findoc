@@ -1,0 +1,74 @@
+/* FinDoc v6.1 desktop usability correction layer.
+   One visual system, readable type, no empty third column outside Ask FinDoc. */
+:root{
+  --fd-bg:#07101f;--fd-panel:#0b1628;--fd-panel-2:#101d31;--fd-panel-3:#13233a;
+  --fd-border:#263d5c;--fd-border-strong:#365a83;--fd-text:#f2f6fc;--fd-muted:#9eb0c8;
+  --fd-accent:#5b8cff;--fd-cyan:#38bdf8;--fd-success:#35d399;--fd-warn:#f5c66b;--fd-danger:#ff8d9a;
+  --fd-radius:14px;--fd-shadow:0 18px 50px rgba(1,7,18,.34);
+}
+html,body,#root{width:100%;height:100%;font-size:14px;background:var(--fd-bg);color:var(--fd-text)}
+body{overflow:hidden;min-width:1180px}
+button,input,textarea,select{font-size:13px}
+button{min-height:34px}
+*:focus-visible{outline:2px solid var(--fd-cyan);outline-offset:2px}
+
+/* Shell: third column exists only when the evidence inspector is actually mounted. */
+.app-shell{height:100vh!important;padding:12px!important;gap:12px!important;grid-template-columns:244px minmax(0,1fr)!important;background:var(--fd-bg)}
+.app-shell.view-assistant{grid-template-columns:244px minmax(620px,1fr) 328px!important}
+.sidebar,.workspace,.inspector{min-width:0;min-height:0}
+.sidebar{overflow:auto!important;padding:16px!important;scrollbar-color:#294868 transparent}
+.workspace{overflow:auto!important;padding-right:1px}
+.inspector{overflow:hidden}
+
+/* Readable typography. */
+.brand-row h1{font-size:20px!important}.brand-row p{font-size:12px!important}
+.user-card strong,.document-row strong{font-size:13px!important}.user-card span,.document-row span{font-size:12px!important}.user-card small{font-size:11px!important;color:var(--fd-muted)}
+.nav-heading{font-size:11px!important}.conversation span,.muted-empty,.upload-btn,.quality-btn{font-size:12px!important}
+.sidebar-foot>div{font-size:11px!important}.sidebar-foot small{font-size:10px!important}
+.company-title span,.card-head span{font-size:11px!important}.company-title strong{font-size:14px!important}
+.kpi-card>span{font-size:11px!important}.kpi-card>strong{font-size:21px!important}.kpi-card small{font-size:11px!important}
+.card-head strong{font-size:14px!important}.mini-badge{font-size:11px!important}
+.chat-head strong{font-size:14px!important}.chat-head span{font-size:11px!important}
+.composer textarea{font-size:14px!important;line-height:1.5!important}
+.inspector-head strong{font-size:13px!important}.inspector-head span,.tabs button{font-size:11px!important}
+.source-copy strong,.evidence-card>strong{font-size:12px!important}.source-copy>span,.source-copy p,.source-open,.evidence-card p,.evidence-card code{font-size:11px!important}
+.audit-row span,.audit-row strong,.empty-panel,.inspector-footer div{font-size:11px!important}
+
+/* Sidebar should not clip lower actions. */
+.conversation-list{max-height:180px!important}.document-list{max-height:180px!important}
+.sidebar-foot{margin-top:16px!important}
+.quality-btn,.upload-btn{min-height:38px!important;flex:none}
+
+/* Header gets room instead of squeezing controls into 62px. */
+.topbar{min-height:88px!important;height:auto!important;padding:10px 14px!important;display:grid!important;grid-template-columns:minmax(220px,1fr) auto auto;gap:12px!important;align-items:center!important}
+.topbar-mascot{grid-column:2;grid-row:1}.topbar-mascot .fin-3d{padding:4px 8px;gap:8px;min-width:165px}.topbar-mascot .fin-3d-stage{width:56px!important;height:56px!important}.topbar-mascot .fin-3d-copy strong{font-size:12px}.topbar-mascot .fin-3d-copy span{font-size:10px;max-width:105px}
+.view-switch{grid-column:1 / -1!important;grid-row:2!important;justify-self:stretch;width:100%;min-width:0;max-width:100%;height:auto;min-height:40px;overflow:visible;flex-wrap:wrap;padding:3px}
+.view-switch button{font-size:12px!important;white-space:nowrap;flex:1 0 auto;justify-content:center;height:auto;min-height:34px;padding:8px 10px}
+.top-controls{grid-column:3;grid-row:1}.top-controls select{font-size:12px!important;max-width:220px}
+
+/* Better information density without tiny labels. */
+.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))!important;gap:10px!important}
+.kpi-card{padding:14px!important;min-height:116px}.analytics-row{height:270px!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}
+.chart-card{padding:14px 16px!important}.segment-legend{margin-top:4px!important;gap:12px!important;flex-wrap:wrap!important}.segment-legend span{font-size:11px!important}.segment-legend i{width:8px!important;height:8px!important}
+
+/* Chat & evidence. */
+.chat-card{min-height:560px}.message-row{font-size:14px!important}.rich-answer{font-size:14px!important;line-height:1.62!important}
+/* Give chat the remaining viewport; only its message area scrolls. */
+.view-assistant .workspace{overflow:hidden!important}
+.view-assistant .assistant-view{flex:1 1 0;min-height:0}
+.view-assistant .focused-chat{flex:1 1 0;min-height:0}
+.focused-chat .chat-body{overscroll-behavior:contain;overflow-anchor:none}
+.markdown-answer p{margin:.45em 0}.markdown-answer ul,.markdown-answer ol{padding-left:1.5rem;margin:.5em 0}.markdown-answer li{margin:.2em 0}
+.markdown-answer table{width:100%;border-collapse:collapse;margin:12px 0;font-variant-numeric:tabular-nums}.markdown-answer th,.markdown-answer td{border:1px solid var(--fd-border);padding:8px 10px;text-align:left}.markdown-answer th{background:#122440}.markdown-answer code{background:#081426;border:1px solid #263d5c;border-radius:5px;padding:1px 4px}.markdown-answer pre{overflow:auto;background:#081426;border:1px solid #263d5c;border-radius:10px;padding:12px}
+.inspector-body{padding:12px!important}.tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+/* Tables and financial numbers. */
+.comparison-table,.multi-compare-table,.research-list-card{font-variant-numeric:tabular-nums}.comparison-table{overflow:auto}.comparison-row{min-width:820px}.comparison-row.header{position:sticky;top:0;z-index:2;background:#101d31}
+
+/* Dialog readability. */
+.modal-backdrop{background:rgba(2,7,18,.78)!important}.quality-modal,.upload-modal,.delete-kb-modal{border-color:var(--fd-border-strong)!important;background:linear-gradient(180deg,#0e1b2d,#081221)!important}
+.upload-modal>p,.drop-zone strong,.drop-zone span{font-size:12px!important}.quality-title p{font-size:12px!important;line-height:1.5}.quality-title h2{font-size:22px!important}
+
+/* Explicit desktop target. Don't silently hide navigation at narrower browser widths. */
+@media(max-width:1300px){body{min-width:1180px}.app-shell{grid-template-columns:224px minmax(0,1fr)!important}.app-shell.view-assistant{grid-template-columns:224px minmax(600px,1fr) 300px!important}.topbar-mascot .fin-3d-copy{display:none}.topbar-mascot .fin-3d{min-width:auto}}
+@media(max-width:1080px){.sidebar{display:flex!important}.inspector{display:flex!important}.app-shell{height:100vh!important;min-height:0!important}.workspace{min-height:0!important}.kpi-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))!important}}

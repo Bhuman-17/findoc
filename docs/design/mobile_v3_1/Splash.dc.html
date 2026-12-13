@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boot animation</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+@keyframes fdPop{0%{opacity:0;transform:scale(.6)}12%{opacity:1;transform:scale(1.06)}18%,82%{opacity:1;transform:scale(1)}94%,100%{opacity:0;transform:scale(1)}}
+@keyframes fdDraw{0%,8%{stroke-dashoffset:260}30%,100%{stroke-dashoffset:0}}
+@keyframes fdHead{0%,24%{opacity:0}32%,100%{opacity:1}}
+@keyframes fdSweep{0%,30%{transform:translateX(-160px) skewX(-20deg)}46%,100%{transform:translateX(220px) skewX(-20deg)}}
+@keyframes fdRise{0%,28%{opacity:0;transform:translateY(14px)}40%,82%{opacity:1;transform:translateY(0)}94%,100%{opacity:0}}
+@keyframes fdTag{0%,36%{opacity:0;letter-spacing:6px}50%,82%{opacity:1;letter-spacing:2.4px}94%,100%{opacity:0}}
+@keyframes fdRing{0%,14%{opacity:0;transform:scale(.7)}18%{opacity:.7}40%,100%{opacity:0;transform:scale(1.9)}}
+@keyframes fdDot{0%,60%,100%{opacity:.25}30%{opacity:1}}
+.fd-cycle{animation-duration:3.6s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.2,.8,.2,1);animation-fill-mode:both}
+@media (prefers-reduced-motion: reduce){.fd-cycle{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#070D1A;color:#F1F5FB;font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center">
+<div aria-hidden="true" style="position:absolute;left:50%;top:38%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(closest-side,rgba(47,111,232,0.22),rgba(7,13,26,0))"></div>
+<div style="position:relative;width:132px;height:132px">
+<div class="fd-cycle" aria-hidden="true" style="position:absolute;inset:-6px;border-radius:44px;border:2px solid #2DD4BF;animation-name:fdRing"></div>
+<div class="fd-cycle" style="position:absolute;inset:0;border-radius:36px;overflow:hidden;animation-name:fdPop">
+<svg width="132" height="132" viewBox="0 0 200 200" role="img" aria-label="FinDoc">
+<rect x="8" y="8" width="184" height="184" rx="46" fill="#0B1428" stroke="#2F6FE8" stroke-width="10"/>
+<path d="M80 168 V72 Q80 40 112 40 H132" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/>
+<path class="fd-cycle" d="M36 130 L82 112 L108 122 L156 84" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" style="stroke-dasharray:260;animation-name:fdDraw"/>
+<path class="fd-cycle" d="M128 76 H164 V112" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round" style="animation-name:fdHead"/>
+</svg>
+<div class="fd-cycle" aria-hidden="true" style="position:absolute;top:-20px;left:0;width:46px;height:180px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,0.35),rgba(255,255,255,0));animation-name:fdSweep"></div>
+</div>
+</div>
+<p class="fd-cycle" style="margin:30px 0 0;font-size:40px;font-weight:700;letter-spacing:-0.8px;animation-name:fdRise">Fin<span style="color:#2DD4BF">Doc</span></p>
+<p class="fd-cycle" style="margin:8px 0 0;font-size:12.5px;font-weight:600;text-transform:uppercase;color:#93A3BD;animation-name:fdTag">AI analyst for Indian markets</p>
+<div role="status" aria-label="Loading" style="position:absolute;bottom:72px;display:flex;gap:8px">
+<span style="width:6px;height:6px;border-radius:3px;background:#2DD4BF;animation:fdDot 1.2s infinite"></span>
+<span style="width:6px;height:6px;border-radius:3px;background:#2DD4BF;animation:fdDot 1.2s .2s infinite"></span>
+<span style="width:6px;height:6px;border-radius:3px;background:#2DD4BF;animation:fdDot 1.2s .4s infinite"></span>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

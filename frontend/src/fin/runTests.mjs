@@ -1,0 +1,31 @@
+import './actionPlanner.test.mjs';
+import './finState.test.mjs';
+import '../features/chat/answerPresentation.test.mjs';
+import '../features/chat/draftMessages.test.mjs';
+import '../features/chat/webSource.test.mjs';
+import '../features/chat/sourceLocation.test.mjs';
+import '../features/chat/publicResearchContext.test.mjs';
+import '../features/chat/workspaceIntent.test.mjs';
+import '../features/chat/answerCards.test.mjs';
+import '../features/chat/answerText.test.mjs';
+import '../features/portfolio/portfolioReview.test.mjs';
+import './finDrag.test.mjs';
+import '../app/roleInfo.test.mjs';
+import '../app/welcome.test.mjs';
+import '../voice/voiceLanguage.test.mjs';
+import '../app/loginLayout.test.mjs';
+import '../features/chat/designV2.test.mjs';
+import '../features/upload/uploadSteps.test.mjs';
+
+import '../features/shared/dashboardSource.test.mjs';
+
+import '../features/investment/boardRouting.test.mjs';
+import '../features/investment/boardChartData.test.mjs';
+import '../features/investment/boardV2Data.test.mjs';
+import '../features/pages/pageData.test.mjs';
+import '../features/pages/marketStatus.test.mjs';
+import '../features/v1/v1Data.test.mjs';
+import '../features/v1/chartSpec.test.mjs';
+import '../features/v1/reportsData.test.mjs';
+import '../features/v1/reportVisuals.test.mjs';
+import '../features/v1/adminData.test.mjs';

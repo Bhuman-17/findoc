@@ -1,0 +1,19 @@
+{
+  "version": "quality100-live-research/1.0.0",
+  "budget": {"max_basic_searches": 12, "minimum_start_interval_seconds": 14, "sdk_retries": 0},
+  "cases": [
+    {"id":"LIVE-01","dataset_case_id":"FI100-NEWS-02","prompt":"What is the latest news about Suzlon Energy?","symbols":["SUZLON"]},
+    {"id":"LIVE-02","prompt":"What is the latest financial news about Tata Power?","symbols":["TATAPOWER"]},
+    {"id":"LIVE-03","prompt":"Show the latest official financial news about Reliance Industries.","symbols":["RELIANCE"]},
+    {"id":"LIVE-04","dataset_case_id":"FI100-INDIAN-04","prompt":"Jio ipo statusnews","symbols":["JIOPLATFORMS"]},
+    {"id":"LIVE-05","prompt":"Motilal Oswal financial news","subject":"MOTILALOFS"},
+    {"id":"LIVE-06","dataset_case_id":"FI100-NEWS-01","prompt":"What are today's major global financial market developments?","subject":"global"},
+    {"id":"LIVE-07","dataset_case_id":"FI100-NEWS-03","prompt":"What are recent developments affecting Indian renewable energy stocks?","subject":"energy","region":"india"},
+    {"id":"LIVE-08","dataset_case_id":"FI100-NEWS-05","prompt":"Global financial news: what are the central-bank implications?","subject":"economy"},
+    {"id":"LIVE-09","dataset_case_id":"FI100-NEWS-06","prompt":"Latest US semiconductor and technology industry headlines","subject":"technology","region":"us"},
+    {"id":"LIVE-10","dataset_case_id":"FI100-NEWS-07","prompt":"Latest healthcare industry financial news","subject":"healthcare"},
+    {"id":"LIVE-11","dataset_case_id":"FI100-NEWS-04","prompt":"Compare recent developments at Tata Power and Suzlon.","symbols":["TATAPOWER","SUZLON"]},
+    {"id":"LIVE-12","prompt":"Latest US financial market and Federal Reserve news","subject":"us"},
+    {"id":"LIVE-13","dataset_case_id":"FI100-NEWS-08","prompt":"What is the latest gold price in India per 10 grams, in INR, with timestamp?","kind":"gold_reference_quote"}
+  ]
+}

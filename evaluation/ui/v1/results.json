@@ -1,0 +1,348 @@
+[
+  {
+    "screen": "V1Ask",
+    "view": "1440",
+    "file": "V1Ask-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 65,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1Markets",
+    "view": "1440",
+    "file": "V1Markets-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 20,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1Board",
+    "view": "1440",
+    "file": "V1Board-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 121,
+    "unnamed_controls": [
+      "<button type=\"button\" disabled=\"\">Use company</button>",
+      "<button class=\"board-primary\">Start the analysis</button>",
+      "<button>Delete all inactive plans</button>"
+    ]
+  },
+  {
+    "screen": "V1Portfolio",
+    "view": "1440",
+    "file": "V1Portfolio-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 64,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1Compare",
+    "view": "1440",
+    "file": "V1Compare-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 73,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1ReportsDashboard",
+    "view": "1440",
+    "file": "V1ReportsDashboard-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 51,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1ReportsRisks",
+    "view": "1440",
+    "file": "V1ReportsRisks-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 52,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1ReportsAsk",
+    "view": "1440",
+    "file": "V1ReportsAsk-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 50,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1ReportsPolicy",
+    "view": "1440",
+    "file": "V1ReportsPolicy-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BODY",
+      "visibleOutline": false
+    },
+    "controls": 50,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "AdminOverview",
+    "view": "1440",
+    "file": "AdminOverview-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 13,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "AdminSLO",
+    "view": "1440",
+    "file": "AdminSLO-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 19,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "AdminArchitecture",
+    "view": "1440",
+    "file": "AdminArchitecture-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 16,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "AdminUsage",
+    "view": "1440",
+    "file": "AdminUsage-1440.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BODY",
+      "visibleOutline": false
+    },
+    "controls": 13,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1Ask",
+    "view": "390",
+    "file": "V1Ask-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BODY",
+      "visibleOutline": false
+    },
+    "controls": 19,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1Markets",
+    "view": "390",
+    "file": "V1Markets-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 21,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1Board",
+    "view": "390",
+    "file": "V1Board-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BODY",
+      "visibleOutline": false
+    },
+    "controls": 61,
+    "unnamed_controls": [
+      "<button type=\"button\" disabled=\"\">Use company</button>",
+      "<button class=\"board-primary\">Start the analysis</button>",
+      "<button>Delete all inactive plans</button>"
+    ]
+  },
+  {
+    "screen": "V1Portfolio",
+    "view": "390",
+    "file": "V1Portfolio-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BODY",
+      "visibleOutline": false
+    },
+    "controls": 23,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1Compare",
+    "view": "390",
+    "file": "V1Compare-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BODY",
+      "visibleOutline": false
+    },
+    "controls": 32,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1ReportsDashboard",
+    "view": "390",
+    "file": "V1ReportsDashboard-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 52,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1ReportsRisks",
+    "view": "390",
+    "file": "V1ReportsRisks-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 53,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1ReportsAsk",
+    "view": "390",
+    "file": "V1ReportsAsk-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 51,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "V1ReportsPolicy",
+    "view": "390",
+    "file": "V1ReportsPolicy-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BODY",
+      "visibleOutline": false
+    },
+    "controls": 51,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "AdminOverview",
+    "view": "390",
+    "file": "AdminOverview-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 12,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "AdminSLO",
+    "view": "390",
+    "file": "AdminSLO-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 18,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "AdminArchitecture",
+    "view": "390",
+    "file": "AdminArchitecture-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 15,
+    "unnamed_controls": []
+  },
+  {
+    "screen": "AdminUsage",
+    "view": "390",
+    "file": "AdminUsage-390.png",
+    "page_errors": [],
+    "overflow_px": 0,
+    "focus": {
+      "tag": "BUTTON",
+      "visibleOutline": true
+    },
+    "controls": 12,
+    "unnamed_controls": []
+  }
+]

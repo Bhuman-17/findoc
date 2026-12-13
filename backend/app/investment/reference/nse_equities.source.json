@@ -1,0 +1,8 @@
+{
+  "name": "nse_list",
+  "url": "https://archives.nseindia.com/content/equities/EQUITY_L.csv",
+  "bytes": 183984,
+  "sha256": "474ad748f65c9ffa4cf9aa2e483117dfd0f68ccafd6c4c8a0cca02583556f765",
+  "retrieved_on": "2026-10-17",
+  "purpose": "Dated official NSE EQ issuer identities, not prices or investment recommendations"
+}

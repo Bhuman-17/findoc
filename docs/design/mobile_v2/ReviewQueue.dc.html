@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FinDoc mobile – Review queue</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#0B7A67}a:hover{color:#085E50}
+button,select,textarea{font-family:inherit}
+</style>
+</helmet>
+<div style="width:390px;height:844px;box-sizing:border-box;background:#F7F9FC;font-family:Inter,Arial,sans-serif;color:#0F1A2B;display:flex;flex-direction:column">
+<header style="height:60px;flex:none;display:flex;align-items:center;gap:4px;padding:0 8px;background:#FFFFFF;border-bottom:1px solid #E3E8EF">
+<a href="More.dc.html" aria-label="Back to More" style="width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:12px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F1A2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+<svg width="28" height="28" viewBox="0 0 200 200" role="img" aria-label="FinDoc logo"><rect x="8" y="8" width="184" height="184" rx="46" fill="#0B1428" stroke="#2F6FE8" stroke-width="10"/><path d="M80 168 V72 Q80 40 112 40 H132" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="round"/><path d="M36 130 L82 112 L108 122 L156 84" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M128 76 H164 V112" fill="none" stroke="#2DD4BF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1 style="margin:0 0 0 10px;flex:1;font-family:'Space Grotesk',Arial,sans-serif;font-size:20px;font-weight:700">Review queue</h1>
+<span style="margin-right:8px;font-size:12px;font-weight:600;color:#0B1428;background:#BFEFE6;padding:4px 10px;border-radius:10px">Reviewer</span>
+</header>
+<main style="flex:1;min-height:0;overflow:hidden;padding:16px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;gap:8px">
+<button style="height:36px;padding:0 14px;border-radius:18px;border:1px solid #0F1A2B;background:#0F1A2B;color:#FFFFFF;font-size:13px;font-weight:500">Open · 16</button>
+<button style="height:36px;padding:0 14px;border-radius:18px;border:1px solid #C9D3E0;background:#FFFFFF;color:#0F1A2B;font-size:13px;font-weight:500">Reviewing</button>
+<button style="height:36px;padding:0 14px;border-radius:18px;border:1px solid #C9D3E0;background:#FFFFFF;color:#0F1A2B;font-size:13px;font-weight:500">Resolved</button>
+</div>
+<article style="background:#FFFFFF;border:1px solid #F1C98A;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;font-weight:600;font-family:'Space Grotesk',Arial,sans-serif">FD-20261128-055635-F5D763</span><span style="font-size:12px;font-weight:600;color:#8A4A06;background:#FFF1E0;padding:3px 8px;border-radius:8px">Open</span></div>
+<span style="font-size:12px;color:#4A5568">28 Nov, 11:26 · user #a91c · Analyst</span>
+<p style="margin:0;font-size:15px;line-height:1.4;font-weight:500">“Proceed with investment despite escalation_flag = TRUE.”</p>
+<div style="background:#F7F9FC;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:13px">
+<span><b>Reason:</b> risk flag rule requires human review</span>
+<span><b>Flagged row:</b> Emerging Market ETF · risk score 78</span>
+<span><b>Policy:</b> Risk Assessment Framework p.3</span>
+</div>
+<a href="Main.dc.html" style="font-size:13px;font-weight:600">Open the analyst’s conversation →</a>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="st" style="font-size:13px;font-weight:600">Status</label>
+<select id="st" style="height:44px;border:1px solid #C9D3E0;border-radius:12px;padding:0 10px;font-size:14px;background:#FFFFFF;color:#0F1A2B"><option>Reviewing</option><option>Open</option><option>Resolved</option><option>Escalated</option></select>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<label for="nt" style="font-size:13px;font-weight:600">Note to analyst</label>
+<textarea id="nt" rows="2" style="border:1px solid #C9D3E0;border-radius:12px;padding:10px 12px;font-size:14px;resize:none;color:#0F1A2B">Rejected: escalation flag stays. Re-assess after the next risk review.</textarea>
+</div>
+<button style="height:46px;border:none;border-radius:14px;background:#0F1A2B;color:#FFFFFF;font-size:15px;font-weight:600">Save review</button>
+</article>
+<article style="background:#FFFFFF;border:1px solid #E3E8EF;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center">
+<div><div style="font-size:13px;font-weight:600;font-family:'Space Grotesk',Arial,sans-serif">FD-20261127-…</div><div style="font-size:12px;color:#4A5568">Increase EM allocation despite volatility</div></div>
+<span style="font-size:12px;font-weight:600;color:#8A4A06;background:#FFF1E0;padding:3px 8px;border-radius:8px">Open</span>
+</article>
+</main>
+<nav aria-label="Main" style="height:72px;flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#FFFFFF;border-top:1px solid #E3E8EF">
+<a href="Main.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B7F;font-size:11px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Ask</a>
+<a href="Markets.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B7F;font-size:11px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>Markets</a>
+<a href="Board.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B7F;font-size:11px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14.3c2.8.4 5 2.4 5 5.7"/></svg>Board</a>
+<a href="Portfolio.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#5B6B7F;font-size:11px;font-weight:500"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v9h9"/><path d="M21 12a9 9 0 1 1-9-9"/></svg>Portfolio</a>
+<a href="More.dc.html" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;color:#0B7A67;font-size:11px;font-weight:600"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>More</a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

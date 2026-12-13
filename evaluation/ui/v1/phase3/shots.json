@@ -1,0 +1,31 @@
+[
+ {
+  "name": "a-results",
+  "doc": "Northwind Foods Limited",
+  "questions": [
+   "Rank the segments by revenue",
+   "What was EBITDA margin?",
+   "Give me a visual that explains growth"
+  ],
+  "errors": [],
+  "overflow_px": 0
+ },
+ {
+  "name": "b-policy",
+  "doc": "Northwind Investment Policy",
+  "questions": [
+   "List the limits from strictest to loosest"
+  ],
+  "errors": [],
+  "overflow_px": 0
+ },
+ {
+  "name": "c-chart-image",
+  "doc": "Northwind Foods Report FY27",
+  "questions": [
+   "What revenue values does the chart show for each quarter?"
+  ],
+  "errors": [],
+  "overflow_px": 0
+ }
+]

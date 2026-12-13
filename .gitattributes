@@ -1,0 +1,20 @@
+# Preserve generated deliverables and assets exactly across Windows checkouts.
+*.pdf binary
+*.pptx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+
+# Preserve vendored Swagger release bytes used by the upstream hash manifest.
+backend/app/static/swagger/* -text
+
+backend/app/investment/reference/nse_equities.csv -text
+
+# Documentation: one fixed line ending (LF) for docs text files.
+docs/**/*.md text eol=lf
+docs/**/*.mmd text eol=lf
+docs/**/*.html text eol=lf

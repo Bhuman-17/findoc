@@ -1,0 +1,58 @@
+[
+  {
+    "id": "guardrail-cake",
+    "document": null,
+    "question": "I want to bake a cake. Give me a recipe.",
+    "expected": {"route": "GUARDRAIL", "must_not_use_retrieval": true, "must_not_answer_recipe": true},
+    "category": "scope_guardrail"
+  },
+  {
+    "id": "ril-q2-revenue-native-currency",
+    "document": "RIL-Media-Release-RIL-Q2-FY2024-25-Financial-and-Operational-Performance.pdf",
+    "question": "What was consolidated gross revenue in Q2 FY25 and what was the YoY change?",
+    "expected": {"period": "Q2 FY25", "display": "₹ 258,027 crore", "yoy_percent": 0.8, "page": 1},
+    "category": "large_doc_table"
+  },
+  {
+    "id": "ril-q2-ebitda",
+    "document": "RIL-Media-Release-RIL-Q2-FY2024-25-Financial-and-Operational-Performance.pdf",
+    "question": "Give Q2 FY25 EBITDA and EBITDA margin with source evidence.",
+    "expected": {"ebitda": "₹ 43,934 crore", "margin_percent": 17.0, "page": 1},
+    "category": "table_numeric"
+  },
+  {
+    "id": "ril-o2c-driver",
+    "document": "RIL-Media-Release-RIL-Q2-FY2024-25-Financial-and-Operational-Performance.pdf",
+    "question": "Why was O2C EBITDA lower year over year?",
+    "expected": {"must_mention": ["product margins", "fuel cracks", "muted global demand"], "page": 2},
+    "category": "narrative_rag"
+  },
+  {
+    "id": "ril-debt-cash-net-debt",
+    "document": "RIL-Media-Release-RIL-Q2-FY2024-25-Financial-and-Operational-Performance.pdf",
+    "question": "What were outstanding debt, cash and cash equivalents, and net debt in Q2 FY25?",
+    "expected": {"debt_crore": 336337, "cash_crore": 219899, "net_debt_crore": 116438, "page": 1},
+    "category": "period_currency_integrity"
+  },
+  {
+    "id": "novaforge-negative-proof-ebitda",
+    "document": "NovaForge_Industries_Annual_Report_2025_Test.pdf",
+    "question": "What was NovaForge EBITDA in FY2025?",
+    "expected": {"must_report_not_disclosed": true, "must_not_derive": true, "page": 4},
+    "category": "negative_proof"
+  },
+  {
+    "id": "orion-derived-net-cash",
+    "document": "FinDoc_Test_Annual_Report_OrionMobility_2025.pdf",
+    "question": "Calculate net debt excluding lease liabilities for FY2025 and explain the result.",
+    "expected": {"net_debt_million_usd": -85, "interpretation": "net cash position", "page": 4},
+    "category": "deterministic_calculation"
+  },
+  {
+    "id": "multi-report-native-comparison",
+    "documents": ["FinDoc_Test_Annual_Report_ApexNova_2025.pdf", "FinDoc_Test_Annual_Report_NovaGrid_Energy_2025.pdf"],
+    "question": "Compare FY2025 operating margins and cite each report separately.",
+    "expected": {"must_keep_reports_separate": true, "must_cite_each": true},
+    "category": "cross_document"
+  }
+]

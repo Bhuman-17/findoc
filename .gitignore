@@ -1,0 +1,60 @@
+# Secrets
+.env
+backend/.env
+frontend/.env
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+backend/.venv/
+.venv/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Runtime
+logs/*.log
+storage/uploads/*
+!storage/uploads/.gitkeep
+storage/extracted/*
+!storage/extracted/.gitkeep
+storage/llamaparse/*
+!storage/llamaparse/.gitkeep
+*.sqlite3
+
+# IDE / OS
+.vscode/*
+!.vscode/launch.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Generated
+*.zip
+
+# Local setup / validation outcomes (may contain runtime diagnostics)
+.findoc/
+
+# Local browser traces may contain authentication redirects; never source/archive them.
+.playwright-mcp/
+
+!.vscode/settings.json
+
+# Codex task briefs/results (local coordination only)
+.codex-task*.md
+
+# Local runtime, caches and logs (never committed)
+logs/
+storage/
+.ruff_cache/
+*.log
+
+# Uploads anywhere in the tree
+uploads/

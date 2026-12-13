@@ -1,0 +1,166 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-01T04:56:38Z"
+ },
+ "title": "FinDoc Mobile v3 \u2014 Premium",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "SignIn.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 1380,
+   "title": "Sign in (scrolls)",
+   "radius": 40
+  },
+  "Main.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ask \u2014 home",
+   "radius": 40
+  },
+  "AskAnswer.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ask \u2014 answer",
+   "radius": 40
+  },
+  "History.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Chat history",
+   "radius": 40
+  },
+  "Markets.dc.html": {
+   "x": 0,
+   "y": 1720,
+   "w": 390,
+   "h": 844,
+   "title": "Markets",
+   "radius": 40
+  },
+  "Board.dc.html": {
+   "x": 470,
+   "y": 1720,
+   "w": 390,
+   "h": 844,
+   "title": "Investment Board",
+   "radius": 40
+  },
+  "BoardMemo.dc.html": {
+   "x": 940,
+   "y": 1720,
+   "w": 390,
+   "h": 844,
+   "title": "Board memo",
+   "radius": 40
+  },
+  "Portfolio.dc.html": {
+   "x": 1410,
+   "y": 1720,
+   "w": 390,
+   "h": 844,
+   "title": "Portfolio",
+   "radius": 40
+  },
+  "Compare.dc.html": {
+   "x": 1880,
+   "y": 1720,
+   "w": 390,
+   "h": 844,
+   "title": "Compare",
+   "radius": 40
+  },
+  "Reports.dc.html": {
+   "x": 0,
+   "y": 2904,
+   "w": 390,
+   "h": 844,
+   "title": "My reports",
+   "radius": 40
+  },
+  "More.dc.html": {
+   "x": 470,
+   "y": 2904,
+   "w": 390,
+   "h": 844,
+   "title": "More",
+   "radius": 40
+  },
+  "ReviewQueue.dc.html": {
+   "x": 940,
+   "y": 2904,
+   "w": 390,
+   "h": 844,
+   "title": "Review queue",
+   "radius": 40
+  },
+  "AdminSLO.dc.html": {
+   "x": 1410,
+   "y": 2904,
+   "w": 390,
+   "h": 844,
+   "title": "Admin SLO",
+   "radius": 40
+  },
+  "Splash.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Boot animation (loops here; plays once in the app)",
+   "radius": 40
+  }
+ },
+ "order": [
+  "SignIn.dc.html",
+  "Main.dc.html",
+  "AskAnswer.dc.html",
+  "History.dc.html",
+  "Markets.dc.html",
+  "Board.dc.html",
+  "BoardMemo.dc.html",
+  "Portfolio.dc.html",
+  "Compare.dc.html",
+  "Reports.dc.html",
+  "More.dc.html",
+  "ReviewQueue.dc.html",
+  "AdminSLO.dc.html",
+  "Splash.dc.html"
+ ],
+ "notes": {
+  "n0": {
+   "x": 0,
+   "y": -250,
+   "text": "Boot, sign in & Ask",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "n1": {
+   "x": 0,
+   "y": 1470,
+   "text": "Research tabs",
+   "kind": "title1",
+   "maxW": 2270
+  },
+  "n2": {
+   "x": 0,
+   "y": 2654,
+   "text": "Workspace & admin",
+   "kind": "title1",
+   "maxW": 1800
+  }
+ },
+ "designSystems": []
+}

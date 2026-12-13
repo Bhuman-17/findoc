@@ -1,0 +1,55 @@
+# Local production-like stack. Usage:
+#   docker compose --env-file .env up --build
+# .env stays on your machine (never committed, never copied into an image).
+# DB_HOST/DB_PORT are overridden below so the API talks to the bundled database.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env}
+      POSTGRES_DB: ${DB_NAME:-findoc_db}
+    volumes: [findoc_pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-findoc_db}"]
+      interval: 10s
+      retries: 10
+
+  mcp:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    command: ["uvicorn", "--app-dir", "/app/mcp-server", "server:app", "--host", "0.0.0.0", "--port", "8010"]
+    env_file: .env
+    healthcheck: {test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8010/health"], interval: 30s, retries: 3}
+
+  api:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    env_file: .env
+    environment:
+      DB_HOST: db
+      DB_PORT: "5432"
+      MCP_SERVER_URL: http://mcp:8010
+      FRONTEND_URL: ${PUBLIC_WEB_URL:-http://localhost:8080}
+      # "production" also enforces the least-privilege database role (app/db/production_guard.py);
+      # the bundled superuser database is for local staging, so the default here is "staging".
+      APP_ENV: ${APP_ENV:-staging}
+    depends_on:
+      db: {condition: service_healthy}
+      mcp: {condition: service_started}
+    volumes: [findoc_storage:/app/storage]
+    ports: ["8000:8000"]
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${PUBLIC_API_URL:-http://localhost:8000}
+        VITE_AUTH0_DOMAIN: ${VITE_AUTH0_DOMAIN:-}
+        VITE_AUTH0_CLIENT_ID: ${VITE_AUTH0_CLIENT_ID:-}
+        VITE_AUTH0_AUDIENCE: ${VITE_AUTH0_AUDIENCE:-}
+    depends_on: [api]
+    ports: ["8080:8080"]
+
+volumes:
+  findoc_pg:
+  findoc_storage:

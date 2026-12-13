@@ -1,0 +1,7 @@
+symbol,name,quantity,avg_buy_price_inr,sector
+HDFCBANK,HDFC Bank,40,1520,Banking
+ICICIBANK,ICICI Bank,50,1050,Banking
+RELIANCE,Reliance Industries,25,2480,Energy
+ITC,ITC,150,410,FMCG
+SUNPHARMA,Sun Pharmaceutical,30,1650,Pharma
+LT,Larsen & Toubro,15,3400,Infrastructure
