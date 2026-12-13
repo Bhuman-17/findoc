@@ -1,7 +1,9 @@
 ![FinDoc — AI analyst for Indian markets](docs/media/findoc_banner.png)
 
-![FinDoc 1-minute demo](docs/media/demo/FinDoc_Demo.mp4)
+## ▶ 1-minute demo
 <!-- GitHub video: upload here -->
+[![FinDoc 1-minute demo](docs/media/demo/FinDoc_1min_Demo_poster.jpg)](docs/media/demo/FinDoc_1min_Demo.mp4)
+*Live recording of two real questions (cited answer + Investment Board), then a tour of the app. Click to play.*
 
 > One question, a team of AI specialists, every answer with its sources. FinDoc reads your financial reports, checks live Indian market data, runs portfolio and policy checks with tested Python, and hands risky decisions to a human reviewer.
 
@@ -41,7 +43,7 @@
 | Web app (Vercel) | https://findoc-sooty.vercel.app |
 | API liveness (Render) | https://findoc-api-vjie.onrender.com/api/live |
 | API reference (Swagger) | https://findoc-api-vjie.onrender.com/docs |
-| Demo video · presentation | [docs/media/demo/FinDoc_Demo.mp4](docs/media/demo/FinDoc_Demo.mp4) · [docs/presentation/FinDoc_Capstone_Presentation.pptx](docs/presentation/FinDoc_Capstone_Presentation.pptx) |
+| Demo video · presentation | [docs/media/demo/FinDoc_1min_Demo.mp4](docs/media/demo/FinDoc_1min_Demo.mp4) · [docs/presentation/FinDoc_Capstone_Presentation.pptx](docs/presentation/FinDoc_Capstone_Presentation.pptx) |
 
 **Sign-in** is through **Auth0** (OAuth 2.0 / OpenID Connect with PKCE) and is **invite only**. The role comes from the Auth0 token and is checked on the server ([`auth_service.py#L19`](backend/app/services/auth_service.py#L19)):
 
