@@ -3,7 +3,7 @@
 ## ▶ 1-minute demo
 <!-- GitHub video: upload here -->
 
-https://github.com/user-attachments/assets/9bb634fb-fe4d-4fb3-9063-29b12bef6a4c
+[![Click to watch the FinDoc 1-minute demo](docs/media/demo/FinDoc_1min_Demo_thumbnail.jpg)](https://github.com/user-attachments/assets/9bb634fb-fe4d-4fb3-9063-29b12bef6a4c)
 
 *Live recording of two real questions (cited answer + Investment Board), then a tour of the app. Click to play.*
 
